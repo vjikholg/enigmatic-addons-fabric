@@ -1,0 +1,64 @@
+package dev.prominence.enigmaticaddons;
+
+import com.aizistral.enigmaticlegacy.handlers.SuperpositionHandler;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.LivingEntity;
+
+public final class AddonItemHooks {
+    private AddonItemHooks() {}
+
+    public static float modifyDamage(LivingEntity victim, DamageSource source, float amount) {
+        amount = TotemOfMalice.raidDamage(victim, source, amount);
+        if (victim instanceof net.minecraft.world.entity.player.Player player
+                && SuperpositionHandler.hasCurio(player, EnigmaticAddons.NIGHT_SCROLL) && NightScroll.active(player)) {
+            amount *= 1.0F - 0.16F * NightScroll.strength(player);
+        }
+        if (SuperpositionHandler.hasCurio(victim, EnigmaticAddons.BLESS_RING)) {
+            int level = BlessRing.level(SuperpositionHandler.getCurioStack(victim, EnigmaticAddons.BLESS_RING));
+            amount *= 1.0F - 0.25F * Math.min(0.2F * level, 1.0F);
+        }
+        if (SuperpositionHandler.hasCurio(victim, EnigmaticAddons.BROKEN_RING)) amount *= 0.9F;
+        if (source.getEntity() instanceof net.minecraft.world.entity.player.Player player && BlessRing.isBlessed(player)) {
+            int level = BlessRing.level(SuperpositionHandler.getCurioStack(player, EnigmaticAddons.BLESS_RING));
+            if (level > 1) amount *= 1.0F + 0.2F * Math.min(0.25F * (level - 1), 1.0F);
+        }
+        if (SuperpositionHandler.hasCurio(victim, EnigmaticAddons.REVIVAL_LEAF)) {
+            if (source.is(DamageTypes.WITHER)) return 0.0F;
+            if (source.is(DamageTypes.IN_FIRE) || source.is(DamageTypes.ON_FIRE) || source.is(DamageTypes.LAVA)
+                    || source.is(DamageTypes.HOT_FLOOR) || source.is(DamageTypes.FIREBALL)) amount *= 0.5F;
+            if (source.is(DamageTypes.MOB_PROJECTILE)) amount /= 1.5F;
+        }
+        if (SuperpositionHandler.hasCurio(victim, EnigmaticAddons.SCORCHED_CHARM)) {
+            if (source.is(DamageTypes.IN_FIRE) || source.is(DamageTypes.ON_FIRE)
+                    || source.is(DamageTypes.HOT_FLOOR) || source.is(DamageTypes.LAVA)) return 0.0F;
+            if (victim.getRandom().nextFloat() < (victim.isInLava() ? 0.2F : 0.1F)) return 0.0F;
+        }
+        if (SuperpositionHandler.hasCurio(victim, EnigmaticAddons.QUARTZ_RING)
+                && (source.is(DamageTypes.MAGIC) || source.is(DamageTypes.INDIRECT_MAGIC)
+                || source.is(DamageTypes.WITHER) || source.is(DamageTypes.DRAGON_BREATH))) {
+            amount *= 0.7F;
+        }
+        return amount;
+    }
+
+    public static void afterDamage(LivingEntity victim, DamageSource source, float amount) {
+        if (!victim.level().isClientSide && amount > 0 && source.getEntity() instanceof net.minecraft.world.entity.player.Player player
+                && SuperpositionHandler.isTheCursedOne(player) && SuperpositionHandler.hasCurio(player, EnigmaticAddons.NIGHT_SCROLL)) {
+            player.heal(amount * 0.08F * NightScroll.strength(player));
+        }
+        if (!victim.level().isClientSide && amount > 0 && source.getEntity() instanceof LivingEntity attacker
+                && SuperpositionHandler.hasCurio(attacker, EnigmaticAddons.REVIVAL_LEAF)) {
+            victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 160, 1));
+        }
+        if (!victim.level().isClientSide && amount > 0 && victim.isOnFire()
+                && source.getEntity() instanceof LivingEntity attacker
+                && SuperpositionHandler.hasCurio(attacker, EnigmaticAddons.SCORCHED_CHARM)) {
+            attacker.heal(amount * 0.2F);
+        }
+    }
+}
+
+
+
+
