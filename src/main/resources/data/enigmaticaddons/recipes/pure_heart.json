@@ -1,0 +1,28 @@
+{
+  "type": "enigmaticlegacy:crafting_shaped_cursed",
+  "pattern": [
+    " L ",
+    "QXQ",
+    "RER"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:ghast_tear"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "Q": {
+      "item": "enigmaticaddons:ichor_droplet"
+    },
+    "R": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "X": {
+      "item": "enigmaticlegacy:earth_heart"
+    }
+  },
+  "result": {
+    "item": "enigmaticaddons:pure_heart"
+  }
+}

@@ -6,7 +6,9 @@
   "description": "An early Fabric port of Enigmatic Addons.",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.prominence.enigmaticaddons.EnigmaticAddons"]
+    "main": [
+      "dev.prominence.enigmaticaddons.EnigmaticAddons"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.15.0",
@@ -15,6 +17,8 @@
     "fabric-api": "*",
     "trinkets": "*",
     "enigmaticlegacy": "*"
-  }
+  },
+  "mixins": [
+    "enigmaticaddons.gameplay.mixins.json"
+  ]
 }
-

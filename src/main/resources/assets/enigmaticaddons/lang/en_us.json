@@ -2,6 +2,9 @@
   "tooltip.enigmaticaddons.hold_shift": "Hold Shift for details",
   "item.enigmaticaddons.survivor_scroll": "Scroll of Survivor",
   "tooltip.enigmaticaddons.survivor_scroll": "Slowly recover health in bright light.",
-  "tooltip.enigmaticaddons.survivor_scroll_low": "Gain bonuses while below 40% health."
+  "tooltip.enigmaticaddons.survivor_scroll_low": "Gain bonuses while below 40% health.",
+  "item.enigmaticaddons.ichor_droplet": "Ichor Droplet",
+  "item.enigmaticaddons.ichoroot": "Ichoroot",
+  "item.enigmaticaddons.pure_heart": "Pure Heart",
+  "item.enigmaticaddons.earth_heart_fragment": "Fragment of the Earth"
 }
-
