@@ -1,6 +1,9 @@
 package dev.prominence.enigmaticaddons;
 
 import com.aizistral.enigmaticlegacy.items.generic.ItemBaseCurio;
+import com.aizistral.enigmaticlegacy.registries.EnigmaticAttributes;
+import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.Multimap;
 import dev.emi.trinkets.api.SlotReference;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
@@ -26,6 +29,17 @@ public final class SurvivorScroll extends ItemBaseCurio {
 
     public SurvivorScroll() {
         super(getDefaultProperties());
+    }
+
+    @Override
+    public Multimap<Attribute, AttributeModifier> getModifiers(
+            ItemStack stack, SlotReference slot, LivingEntity entity, UUID uuid) {
+        Attribute reach = EnigmaticAttributes.BLOCK_REACH;
+        if (reach == null) {
+            return ImmutableMultimap.of();
+        }
+        return ImmutableMultimap.of(reach, new AttributeModifier(
+                uuid, "Survivor block reach", 1.2, AttributeModifier.Operation.ADDITION));
     }
 
     @Override
