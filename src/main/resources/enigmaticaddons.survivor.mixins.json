@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.prominence.enigmaticaddons.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["SurvivorFoodUseMixin"],
+  "injectors": {"defaultRequire": 1}
+}
