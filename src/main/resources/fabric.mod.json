@@ -8,6 +8,9 @@
   "entrypoints": {
     "main": [
       "dev.prominence.enigmaticaddons.EnigmaticAddons"
+    ],
+    "client": [
+      "dev.prominence.enigmaticaddons.AddonClient"
     ]
   },
   "depends": {

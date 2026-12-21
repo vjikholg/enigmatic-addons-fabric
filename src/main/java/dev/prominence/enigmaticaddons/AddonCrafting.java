@@ -8,6 +8,16 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SplashPotionItem;
+import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.effect.MobEffectInstance;
+import com.aizistral.enigmaticlegacy.helpers.PotionHelper;
+import com.aizistral.enigmaticlegacy.items.UltimatePotionSplash;
+
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -23,9 +33,17 @@ public final class AddonCrafting {
     private static final SimpleCraftingRecipeSerializer<Amplifying> AMPLIFYING_RECIPE =
             new SimpleCraftingRecipeSerializer<>(Amplifying::new);
 
+    private static final SimpleCraftingRecipeSerializer<Primeval> PRIMEVAL_RECIPE =
+            new SimpleCraftingRecipeSerializer<>(Primeval::new);
+    private static final SimpleCraftingRecipeSerializer<DragonBrewing> DRAGON_BREWING_RECIPE =
+            new SimpleCraftingRecipeSerializer<>(DragonBrewing::new);
+
     private AddonCrafting() {}
 
     static void register() {
+        AddonDragonBow.register();
+        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id("primeval_cube"), PRIMEVAL_RECIPE);
+        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id("dragon_bow_brewing"), DRAGON_BREWING_RECIPE);
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id("the_repentance"), REPENTANCE_RECIPE);
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id("enchantment_amplifying"), AMPLIFYING_RECIPE);
     }
@@ -153,6 +171,121 @@ public final class AddonCrafting {
         @Override
         public RecipeSerializer<?> getSerializer() {
             return AMPLIFYING_RECIPE;
+        }
+    }
+
+    private static final class Primeval extends CustomRecipe {
+        private Primeval(ResourceLocation id, CraftingBookCategory category) {
+            super(id, category);
+        }
+
+        @Override
+        public boolean matches(CraftingContainer grid, Level level) {
+            return !createCube(grid).isEmpty();
+        }
+
+        @Override
+        public ItemStack assemble(CraftingContainer grid, RegistryAccess registries) {
+            return createCube(grid);
+        }
+
+        private static ItemStack createCube(CraftingContainer grid) {
+            int stones = 0;
+            int gold = 0;
+            int earth = 0;
+            int sea = 0;
+            ItemStack cube = BuiltInRegistries.ITEM.getOptional(id("primeval_cube"))
+                    .map(item -> item.getDefaultInstance()).orElse(ItemStack.EMPTY);
+            if (cube.isEmpty()) {
+                return cube;
+            }
+            for (int slot = 0; slot < grid.getContainerSize(); slot++) {
+                ItemStack stack = grid.getItem(slot);
+                if (EnigmaticItems.SPELLSTONES.contains(stack.getItem())) {
+                    stones++;
+                    cube.getOrCreateTag().putBoolean(stack.getDescriptionId(), true);
+                } else if (stack.is(Items.GOLD_BLOCK)) {
+                    gold++;
+                } else if (stack.is(Items.HEART_OF_THE_SEA)) {
+                    sea++;
+                } else if (stack.is(EnigmaticItems.EARTH_HEART)) {
+                    earth++;
+                } else if (!stack.isEmpty()) {
+                    return ItemStack.EMPTY;
+                }
+            }
+            return stones == 6 && gold == 1 && earth == 1 && sea == 1 ? cube : ItemStack.EMPTY;
+        }
+
+        @Override
+        public boolean canCraftInDimensions(int width, int height) {
+            return width * height >= 9;
+        }
+
+        @Override
+        public RecipeSerializer<?> getSerializer() {
+            return PRIMEVAL_RECIPE;
+        }
+    }
+
+    private static final class DragonBrewing extends CustomRecipe {
+        private DragonBrewing(ResourceLocation id, CraftingBookCategory category) {
+            super(id, category);
+        }
+
+        @Override
+        public boolean matches(CraftingContainer grid, Level level) {
+            return !brew(grid).isEmpty();
+        }
+
+        @Override
+        public ItemStack assemble(CraftingContainer grid, RegistryAccess registries) {
+            return brew(grid);
+        }
+
+        private static ItemStack brew(CraftingContainer grid) {
+            ItemStack bow = ItemStack.EMPTY;
+            boolean water = false;
+            int potions = 0;
+            List<MobEffectInstance> added = new ArrayList<>();
+            for (int slot = 0; slot < grid.getContainerSize(); slot++) {
+                ItemStack stack = grid.getItem(slot);
+                if (stack.is(AddonDragonBow.ITEM) && bow.isEmpty()) {
+                    bow = stack;
+                } else if (stack.getItem() instanceof SplashPotionItem) {
+                    potions++;
+                    water |= PotionUtils.getPotion(stack) == Potions.WATER;
+                    added.addAll(PotionUtils.getPotion(stack).getEffects());
+                } else if (stack.getItem() instanceof UltimatePotionSplash) {
+                    potions++;
+                    added.addAll(PotionHelper.getEffects(stack));
+                } else if (!stack.isEmpty()) {
+                    return ItemStack.EMPTY;
+                }
+            }
+            if (bow.isEmpty() || potions > AddonDragonBow.MAX_EFFECTS || (!water && added.isEmpty())) {
+                return ItemStack.EMPTY;
+            }
+
+            ItemStack result = bow.copyWithCount(1);
+            result.removeTagKey(AddonDragonBow.EFFECTS_TAG);
+            if (!water) {
+                List<MobEffectInstance> effects = new ArrayList<>(PotionUtils.getCustomEffects(bow));
+                effects.addAll(added);
+                PotionUtils.setCustomEffects(result, effects.subList(
+                        Math.max(0, effects.size() - AddonDragonBow.MAX_EFFECTS), effects.size()));
+            }
+            return result;
+        }
+
+        @Override
+        public boolean canCraftInDimensions(int width, int height) {
+            return width * height >= 2;
+        }
+
+        @Override
+        public RecipeSerializer<?> getSerializer() {
+            return DRAGON_BREWING_RECIPE;
         }
     }
 }

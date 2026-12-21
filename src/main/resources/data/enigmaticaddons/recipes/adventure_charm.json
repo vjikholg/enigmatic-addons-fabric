@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L L",
+    "QXQ",
+    "QGQ"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:diamond_sword"
+    },
+    "Q": {
+      "item": "minecraft:gold_ingot"
+    },
+    "G": {
+      "item": "minecraft:emerald"
+    },
+    "L": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "item": "enigmaticaddons:adventure_charm"
+  }
+}

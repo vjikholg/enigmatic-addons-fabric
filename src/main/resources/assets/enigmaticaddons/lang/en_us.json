@@ -6,5 +6,13 @@
   "item.enigmaticaddons.ichor_droplet": "Ichor Droplet",
   "item.enigmaticaddons.ichoroot": "Ichoroot",
   "item.enigmaticaddons.pure_heart": "Pure Heart",
-  "item.enigmaticaddons.earth_heart_fragment": "Fragment of the Earth"
+  "item.enigmaticaddons.earth_heart_fragment": "Fragment of the Earth",
+  "item.enigmaticaddons.adventure_charm": "Emblem of Adventurer",
+  "item.enigmaticaddons.despair_insignia": "Insignia of Despair",
+  "item.enigmaticaddons.dragon_bow": "Dragon Breath Bow",
+  "item.enigmaticaddons.explorer_scroll": "Scroll of Explorer",
+  "item.enigmaticaddons.primeval_cube": "Primeval Cube",
+  "item.enigmaticaddons.quartz_ring": "Magic Quartz Ring",
+  "item.enigmaticaddons.scorched_charm": "Charm of Scorched Sun",
+  "tooltip.enigmaticaddons.dragon_bow": "Fires dragon breath arrows without ammunition."
 }
