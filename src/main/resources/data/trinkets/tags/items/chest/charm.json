@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "enigmaticaddons:adventure_charm",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:despair_insignia",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:scorched_charm",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:forger_gem",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:forger_crystal",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:hell_blade_charm",
+      "required": false
+    }
+  ]
+}

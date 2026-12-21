@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "enigmaticaddons:chaos_elytra",
+      "required": false
+    }
+  ]
+}

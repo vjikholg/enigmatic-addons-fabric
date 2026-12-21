@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "enigmaticaddons:avarice_ring",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:bless_ring",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:broken_ring",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:earth_promise",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:quartz_ring",
+      "required": false
+    }
+  ]
+}

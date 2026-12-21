@@ -1,1 +1,30 @@
-{"replace": false, "values": ["enigmaticaddons:survivor_scroll"]}
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "enigmaticaddons:cursed_xp_scroll",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:explorer_scroll",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:hunter_scroll",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:night_scroll",
+      "required": false
+    },
+    "enigmaticaddons:survivor_scroll",
+    {
+      "id": "enigmaticaddons:thunder_scroll",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:violence_scroll",
+      "required": false
+    }
+  ]
+}
