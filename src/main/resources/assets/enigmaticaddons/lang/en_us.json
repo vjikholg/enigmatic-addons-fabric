@@ -14,5 +14,12 @@
   "item.enigmaticaddons.primeval_cube": "Primeval Cube",
   "item.enigmaticaddons.quartz_ring": "Magic Quartz Ring",
   "item.enigmaticaddons.scorched_charm": "Charm of Scorched Sun",
-  "tooltip.enigmaticaddons.dragon_bow": "Fires dragon breath arrows without ammunition."
+  "tooltip.enigmaticaddons.dragon_bow": "Fires dragon breath arrows without ammunition.",
+  "item.enigmaticaddons.astral_potion": "Potion of Cosmic",
+  "item.enigmaticaddons.bless_potion": "Potion of Purification",
+  "item.enigmaticaddons.bless_ring": "Ring of Redemption",
+  "item.enigmaticaddons.broken_ring": "The Broken Ring",
+  "item.enigmaticaddons.revival_leaf": "Revival Leaves",
+  "item.enigmaticaddons.totem_of_malice": "Totem of Malice",
+  "item.enigmaticaddons.night_scroll": "Pact of Dark Night"
 }

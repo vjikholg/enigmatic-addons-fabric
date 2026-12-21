@@ -42,6 +42,7 @@ public final class AddonCrafting {
 
     static void register() {
         AddonDragonBow.register();
+        TotemOfMalice.register();
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id("primeval_cube"), PRIMEVAL_RECIPE);
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id("dragon_bow_brewing"), DRAGON_BREWING_RECIPE);
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id("the_repentance"), REPENTANCE_RECIPE);

@@ -3,10 +3,14 @@ package dev.prominence.enigmaticaddons;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.entity.VexRenderer;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
 public final class AddonClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EntityRendererRegistry.register(AddonDragonBow.ARROW, NoopRenderer::new);
+        EntityRendererRegistry.register(IchorSprite.TYPE, VexRenderer::new);
+        EntityRendererRegistry.register(CobwebBall.TYPE, context -> new ThrownItemRenderer<>(context, 1.0F, true));
     }
 }
