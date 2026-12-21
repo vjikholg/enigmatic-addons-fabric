@@ -1,0 +1,30 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.17.21'
+}
+
+version = '0.1.0-alpha.1'
+
+def modsDirectory = providers.gradleProperty('prominenceModsDir').orElse('local-mods')
+def installedMod = { String filename ->
+    def jar = file("${modsDirectory.get()}/${filename}")
+    if (!jar.isFile()) {
+        throw new GradleException("Missing ${jar}. Set -PprominenceModsDir to the Prominence mods directory.")
+    }
+    files(jar)
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.19.5'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.13+1.20.1'
+    modImplementation installedMod('enigmaticlegacy-1.20.1-fabric-1.0.0.jar')
+    modImplementation installedMod('trinkets-3.7.2.jar')
+    modRuntimeOnly installedMod('cardinal-components-api-5.2.3.jar')
+    modRuntimeOnly installedMod('Patchouli-1.20.1-85-FABRIC.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}

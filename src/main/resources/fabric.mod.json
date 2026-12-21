@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "enigmaticaddons",
+  "version": "0.1.0-alpha.1",
+  "name": "Enigmatic Addons",
+  "description": "An early Fabric port of Enigmatic Addons.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.prominence.enigmaticaddons.EnigmaticAddons"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*",
+    "trinkets": "*",
+    "enigmaticlegacy": "*"
+  }
+}
+
