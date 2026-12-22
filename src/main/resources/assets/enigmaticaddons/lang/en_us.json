@@ -1,4 +1,5 @@
 {
+  "item.enigmaticaddons.hunter_scroll": "Scroll of Hunter",
   "tooltip.enigmaticaddons.hold_shift": "Hold Shift for details",
   "item.enigmaticaddons.survivor_scroll": "Scroll of Survivor",
   "tooltip.enigmaticaddons.survivor_scroll": "Slowly recover health in bright light.",
@@ -23,3 +24,4 @@
   "item.enigmaticaddons.totem_of_malice": "Totem of Malice",
   "item.enigmaticaddons.night_scroll": "Pact of Dark Night"
 }
+

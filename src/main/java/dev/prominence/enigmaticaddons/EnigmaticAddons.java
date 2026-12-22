@@ -19,6 +19,7 @@ import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operati
 
 public final class EnigmaticAddons implements ModInitializer {
     public static final String MOD_ID = "enigmaticaddons";
+    public static final ItemBaseCurio HUNTER_SCROLL = new HunterScroll();
     public static final ItemBaseCurio NIGHT_SCROLL = new NightScroll();
     public static final ItemBaseCurio BLESS_RING = new BlessRing();
     public static final ItemBaseCurio BROKEN_RING = new BrokenRing();
@@ -50,6 +51,7 @@ public final class EnigmaticAddons implements ModInitializer {
         AddonGameplay.register();
         IchorSprite.register();
         AddonCrafting.register();
+        registerTrinket("hunter_scroll", HUNTER_SCROLL);
         registerTrinket("night_scroll", NIGHT_SCROLL);
         registerTrinket("bless_ring", BLESS_RING);
         registerTrinket("broken_ring", BROKEN_RING);
@@ -73,11 +75,19 @@ public final class EnigmaticAddons implements ModInitializer {
                 if (ticks > 0) com.aizistral.enigmaticlegacy.handlers.SuperpositionHandler.setPersistentInteger(player, "CosmicPotion", ticks - 1);
             }
         });
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((victim, source) -> {
+            if (victim instanceof net.minecraft.world.entity.monster.Monster
+                    && source.getEntity() instanceof net.minecraft.world.entity.LivingEntity attacker) {
+                var stack = com.aizistral.enigmaticlegacy.handlers.SuperpositionHandler.getCurioStack(attacker, HUNTER_SCROLL);
+                if (stack != null) HunterScroll.recordKill(stack, victim);
+            }
+        });
         AddonLoot.register();
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register(entries -> entries.accept(SURVIVOR_SCROLL));
     }
 }
+
 
 
 

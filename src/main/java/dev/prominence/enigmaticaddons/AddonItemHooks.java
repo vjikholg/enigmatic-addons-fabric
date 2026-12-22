@@ -9,6 +9,13 @@ public final class AddonItemHooks {
     private AddonItemHooks() {}
 
     public static float modifyDamage(LivingEntity victim, DamageSource source, float amount) {
+        if (!source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_ARMOR)) {
+            var hunter = SuperpositionHandler.getCurioStack(victim, EnigmaticAddons.HUNTER_SCROLL);
+            if (hunter != null) {
+                amount = Math.max(0, amount - HunterScroll.countBonus(hunter));
+                amount *= Math.max(0, 1 - 0.01F * HunterScroll.speciesBonus(hunter));
+            }
+        }
         amount = TotemOfMalice.raidDamage(victim, source, amount);
         if (victim instanceof net.minecraft.world.entity.player.Player player
                 && SuperpositionHandler.hasCurio(player, EnigmaticAddons.NIGHT_SCROLL) && NightScroll.active(player)) {
@@ -58,6 +65,7 @@ public final class AddonItemHooks {
         }
     }
 }
+
 
 
 
