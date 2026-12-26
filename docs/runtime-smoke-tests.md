@@ -71,15 +71,19 @@ existing Cosmic Potion cooldown after its test.
 11. In a disposable world, switch a usable scepter to combat mode and hold use
     while aiming at a non-player living target with less than five times the
     user's health. Expected: the beam acquires the target only when unobstructed;
-    its `ExtradimensionCounter` increases on the server and the target receives
-    the upstream quarter-attack-damage out-of-world hit after the stored charge
+    a creative-mode user may target any non-player living entity regardless of
+    this health ratio, matching upstream's `validTarget` rule. Its
+    `ExtradimensionCounter` increases on the server and the target receives the
+    upstream quarter-attack-damage out-of-world hit after the stored charge
     crosses half of `max(floor(target health * 20), 200)`. Aim at a player, a
-    target at or above the health ratio, and through an occluding block; none
-    should be affected. Check that target counter/health do not change from a
-    client-only action. Releasing early should consume `elapsed / 8` durability
-    and apply the partial-use cooldown; holding to completion should consume
-    `100 / 8` durability and apply the overheat cooldown. A runtime server/client
-    test is still required to verify beam tracking and damage-source behavior.
+    target at or above the health ratio as a non-creative user, and through an
+    occluding block; none should be affected. Check that target counter and
+    health do not change from a client-only action. Releasing early should
+    consume `elapsed / 8` durability and apply the partial-use cooldown; holding
+    to completion should consume `100 / 8` durability and apply the overheat
+    cooldown (150 ticks by default for survival, 20 ticks for creative). A
+    runtime server/client test is still required to verify beam tracking and
+    damage-source behavior.
     These targeting, charge, damage, and use-cost rules are evidenced by the
     upstream `ExtradimensionalScepter.onUseTick`, `releaseUsing`,
     `finishUsingItem`, and `getUseDuration` implementations. After applying
@@ -177,11 +181,13 @@ existing Cosmic Potion cooldown after its test.
      split, recipient mitigation, absorption, and rejection behavior still
      require live-server verification.
 
-15. While wearing the Chaos Elytra, crouch-fly near a mob or ally. Expected:
-    sprint-boost and durability loss continue, but no periodic area damage is
-    dealt to nearby living entities. The upstream guarded impact is deliberately
-    not ported yet: its server path requires the Worthy One gate, the equipped
-    item, and `TransientPlayerData.isElytraBoosting()` at a fall event. The port
+15. As the Worthy One, while wearing a usable Chaos Elytra, crouch-fly near a
+    mob or ally. Expected: sprint-boost and durability loss continue, but no
+    periodic area damage is dealt to nearby living entities. A non-Worthy player
+    or broken Chaos Elytra must not provide this boost even if another elytra
+    allows flight. The upstream guarded impact is deliberately not ported yet:
+    its server path also requires `TransientPlayerData.isElytraBoosting()` at a
+    fall event. The port
     has no boost-state packet or server-readable transient flag (`AddonClient`
     only registers renderers), and cannot derive that state safely from
     crouching, gliding, or velocity. It also has no equivalent server fall-event
@@ -195,8 +201,10 @@ existing Cosmic Potion cooldown after its test.
     implemented and verified. No live runtime test has been performed for impact.
 
 15a. Equip the Chaos Elytra in its Trinkets slot (chest/back) with the vanilla
-     chest armor slot empty and no vanilla elytra anywhere on the player. Jump
-     while airborne and press jump to glide. Expected: the client sends the
+     chest armor slot empty and no vanilla elytra anywhere on the player.
+     Confirm that a non-Worthy-One player cannot begin or sustain flight with
+     this trinket. As the Worthy One, jump while airborne and press jump to
+     glide. Expected: the client sends the
      normal `START_FALL_FLYING` command and the server accepts it, so the
      player enters and sustains vanilla fall-flying without chest-slot equipment
      or a second elytra. The trinket must not start flight while grounded, in
@@ -228,8 +236,7 @@ SHA-256
 `6ea5f2f996726e6744fc888d5f953351f951432364ee4ef08ba93f3bcf6f3fc4`.
 That historical JAR contained the then-current `ExtradimensionalScepter`,
 `IllusionLantern`, `AddonClient`, and `EnigmaticAddons` classes and 27 add-on
-recipe JSON files. It predates the later changes documented above; the latest
-build has not been run through this dedicated-server startup procedure.
+recipe JSON files. It predates the later changes documented above.
 
 A fresh disposable copy was made at
 `C:\Users\Victor\AppData\Local\Temp\opencode\REV-022-current-build-smoke-20261225-2005`,
@@ -259,7 +266,20 @@ Nothing was downloaded or installed.
 
 This verifies that the 2026-12-25 build's common/server startup path did not
 fail while loading the configured mod set, including its client entrypoint
-declaration. It does not verify the latest build's startup path.
+declaration.
+
+**Latest observed run (2026-12-26): PASS for startup only.** Rebuilt the current
+artifact with `./gradlew.bat build -PprominenceModsDir=G:/projects/prominence-ii-local/mods
+--rerun-tasks --console=plain`, then copied it into a new disposable server at
+`C:\Users\Victor\AppData\Local\Temp\opencode\REV-026-correctness-smoke-20261226`.
+The server reached `Done (1.626s)!` and shut down through the smoke script. Its
+log is
+`C:\Users\Victor\AppData\Local\Temp\opencode\REV-026-correctness-smoke-20261226\smoke.log`.
+The run verified that the bundled Mixin refmap resolves the gameplay injections;
+no critical Mixin injection failure occurred. Existing data-fixer, key-layer,
+and optional-mixin warnings/errors remain as described below. This is startup
+validation only, not a client join or gameplay test.
+
 It is not proof that every runtime path is safe: it did not join a client,
 exercise gameplay, or establish that all client-only references are unreachable
 under every code path. In particular, common item sources including `VoidTome`,
