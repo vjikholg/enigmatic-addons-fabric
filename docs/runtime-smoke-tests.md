@@ -81,11 +81,21 @@ existing Cosmic Potion cooldown after its test.
     `100 / 8` durability and apply the overheat cooldown. A runtime server/client
     test is still required to verify beam tracking and damage-source behavior.
     These targeting, charge, damage, and use-cost rules are evidenced by the
-     upstream `ExtradimensionalScepter.onUseTick`, `releaseUsing`,
-     `finishUsingItem`, and `getUseDuration` implementations. The upstream also
-     decays charge and converts overcharged targets into temporary captured-item
-     entities in its server living-tick handler; that handler is not implemented
-     by this REV-025 combat-path change and remains an explicit parity limitation.
+    upstream `ExtradimensionalScepter.onUseTick`, `releaseUsing`,
+    `finishUsingItem`, and `getUseDuration` implementations. After applying
+    charge, wait a server tick with a non-overcharged target and confirm its
+    `ExtradimensionCounter` decays by
+    `max(1, ceil(max(floor(health * 20), 200)^0.3))` per tick, reaching removal
+    of the counter tag at zero. The port runs this decay from the existing
+    `LivingEntity.tick` HEAD mixin injection; malformed or conflicting counter
+    tags fail closed and are not rewritten.
+    The upstream overcharge branch (counter above the threshold) converts the
+    target into a temporary captured `PermanentItemEntity` and calls
+    `discard()` on the target; that conversion remains intentionally
+    unimplemented because this port must not delete or duplicate a live entity
+    or serialized capture. An overcharged target is left unchanged rather than
+    converted, and a live server run is still required to verify per-tick decay
+    timing.
 12. Equip the Illusion Lantern as a non-creative, non-spectator player in a
     disposable world. Its soul flame balls should continue spawning every 60
     ticks (up to five), and its brightness curse should still deal damage every
@@ -126,9 +136,26 @@ existing Cosmic Potion cooldown after its test.
     the ball should also discard. Legacy saves without a `Fired` tag should
     retain compatibility: a saved `Target` means fired, while no `Target` means
     orbiting. Runtime entity unload/reload behavior still requires a live test.
-     Illusion Lantern damage sharing remains intentionally disabled: the current
-     hurt hook cannot safely reduce the wearer's hit at the same verified stage
-     as a recipient hit, so no collateral-sharing test is applicable.
+     For an equipped Illusion Lantern, an otherwise eligible accepted hit is
+     shared among living entities in the wearer's 8-block inflated bounding box.
+     Upstream `IllusionLantern.onDamage` (`G:/projects/enigmatic-addons-upstream-reference/src/main/java/auviotre/enigmatic/addon/contents/items/IllusionLantern.java`,
+     lines 153-172) excludes the wearer, source attacker, allies, pets owned by
+     the wearer, and entities wearing another Illusion Lantern. Its `BYPASS_SET`
+     (lines 55-61) disables sharing for damage tagged as bypassing invulnerability,
+     resistance, armor, enchantments, or effects. For N eligible recipients and
+     post-mitigation health damage A, the port uses the upstream split:
+     each recipient is hurt for `A*N/(N+1)^2` by player-owned magic damage, and
+     the wearer takes `A*(2*N+1)/(N+1)^2`. The local official-mapped 1.20.1
+     `LivingEntity.actuallyHurt` bytecode checks invulnerability, applies armor
+     and magic mitigation, accounts for absorption, returns on zero health
+     damage, then records combat damage and subtracts health. The mixin applies
+     the split at the `recordDamage` call, after absorption accounting and
+     before both combat recording and health subtraction; thus the original
+     `hurt` rejection path remains in front of the split. A recursion guard
+     protects recipient damage calls. This is source/bytecode-level evidence
+     only; verify recipient mitigation, absorption, shield/invulnerability
+     rejection, and damage-tag exclusions in a live server before claiming
+     runtime parity.
 14. On a disposable server, test an attacker wearing the Night Scroll while
      cursed and an attacker wearing the Scorched Charm against a burning target.
      Record target health before/after each accepted hit and compare the attacker's
@@ -139,16 +166,50 @@ existing Cosmic Potion cooldown after its test.
      after-effect. Hits fully absorbed without health loss should not cause
      health-loss-scaled effects. This test is grounded in upstream
      `AddonEventHandler` lines 906-923, where these lifesteal effects scale from
-     `LivingDamageEvent.getAmount()`. The port currently passes the `hurt`
-     argument after a successful return, not a measured health delta, so the
-     expected applied-damage parity is unresolved. A live server run is required:
-     compile success does not establish armor, absorption, or cancellation behavior.
+     `LivingDamageEvent.getAmount()`. The port now measures each server-side
+     `hurt` call by capturing the victim's health at `HEAD` and popping it from a
+     per-thread stack at `RETURN`, so nested/reentrant hurts cannot clobber each
+     other. The lifesteal and poison effects use the accepted call's clamped,
+     nonnegative health delta (`max(0, healthBefore - healthAfter)`) rather than
+     the original `hurt` argument; rejected hits and fully absorbed hits with no
+     health loss return early. Illusion Lantern sharing uses the
+     `LivingEntity.actuallyHurt` integration described in test 13; its damage
+     split, recipient mitigation, absorption, and rejection behavior still
+     require live-server verification.
 
 15. While wearing the Chaos Elytra, crouch-fly near a mob or ally. Expected:
     sprint-boost and durability loss continue, but no periodic area damage is
-    dealt to nearby living entities. Upstream's guarded descent/fall impact
-    damage remains unimplemented in this port; no live runtime test has been
-    performed for that impact path.
+    dealt to nearby living entities. The upstream guarded impact is deliberately
+    not ported yet: its server path requires the Worthy One gate, the equipped
+    item, and `TransientPlayerData.isElytraBoosting()` at a fall event. The port
+    has no boost-state packet or server-readable transient flag (`AddonClient`
+    only registers renderers), and cannot derive that state safely from
+    crouching, gliding, or velocity. It also has no equivalent server fall-event
+    interception wired for this item. Although the local `abyss` damage type
+    exists, exact impact parity additionally requires upstream's configured
+    descending-power exponent/cooldown values (defaults 1.6/500, bounds 1–10
+    and 200–2400), boost-dependent range and power, and the matching achievement
+    kill bookkeeping; none is configured or wired locally. Therefore no fall
+    damage is canceled and no impact attack runs, including on ordinary falls.
+    Do not claim runtime parity until those inputs and the server event path are
+    implemented and verified. No live runtime test has been performed for impact.
+
+15a. Equip the Chaos Elytra in its Trinkets slot (chest/back) with the vanilla
+     chest armor slot empty and no vanilla elytra anywhere on the player. Jump
+     while airborne and press jump to glide. Expected: the client sends the
+     normal `START_FALL_FLYING` command and the server accepts it, so the
+     player enters and sustains vanilla fall-flying without chest-slot equipment
+     or a second elytra. The trinket must not start flight while grounded, in
+     water, under Levitation, or while already fall-flying, and removing or
+     breaking the trinket mid-flight must end flight on the next server tick so
+     the client is corrected. While gliding with a usable Chaos Elytra, the
+     server should damage the trinket every 20 flight ticks and emit the elytra
+     glide event every 10 flight ticks (matching vanilla/upstream timing). This
+     path uses Fabric API's supported `EntityElytraEvents.CUSTOM` hook from the
+     bundled fabric-entity-events-v1 module, which integrates with vanilla's
+     own start and sustained-flight checks; no add-on mixin or chest-slot
+     mutation is involved. A live client plus dedicated-server test is still
+     required: only source-level checks and `compileJava` have been run.
 
 Static/resource checks and the compile gate are run with:
 
@@ -159,20 +220,22 @@ python tools/test_port_resources.py
 
 ## Dedicated-server startup (REV-022)
 
-**Observed run (2026-12-25, current build): PASS for startup only.** Ran
+**Historical observed run (2026-12-25): PASS for startup only.** Ran
 `./gradlew.bat build -PprominenceModsDir=G:/projects/prominence-ii-local/mods
 --console=plain`; Gradle reported `BUILD SUCCESSFUL`. The resulting
 `build/libs/enigmatic-addons-fabric-0.1.0-alpha.1.jar` was 212,787 bytes,
 SHA-256
 `6ea5f2f996726e6744fc888d5f953351f951432364ee4ef08ba93f3bcf6f3fc4`.
-The JAR contains the current `ExtradimensionalScepter`, `IllusionLantern`,
-`AddonClient`, and `EnigmaticAddons` classes and 27 add-on recipe JSON files.
+That historical JAR contained the then-current `ExtradimensionalScepter`,
+`IllusionLantern`, `AddonClient`, and `EnigmaticAddons` classes and 27 add-on
+recipe JSON files. It predates the later changes documented above; the latest
+build has not been run through this dedicated-server startup procedure.
 
 A fresh disposable copy was made at
 `C:\Users\Victor\AppData\Local\Temp\opencode\REV-022-current-build-smoke-20261225-2005`,
 using the prior local server copy's already-present server/dependency files and
 mods. Its prior generated `world` and `logs` were omitted; it generated a fresh
-world. The current-build JAR was placed in its `mods` directory. The copied
+world. The historical JAR was placed in its `mods` directory. The copied
 EULA file was unchanged (`eula=true`; SHA-256
 `8eb2c6da05fb54021307dcb9995d93bed445a9de914be177b316dc340282e455`); no EULA
 setting was changed or accepted as part of this test. The original
@@ -194,8 +257,9 @@ the run; the one observed Java process predated this test. The captured log is
 `C:\Users\Victor\AppData\Local\Temp\opencode\REV-022-current-build-smoke-20261225-2005\smoke.log`.
 Nothing was downloaded or installed.
 
-This verifies that this build's common/server startup path did not fail while
-loading the configured mod set, including its client entrypoint declaration.
+This verifies that the 2026-12-25 build's common/server startup path did not
+fail while loading the configured mod set, including its client entrypoint
+declaration. It does not verify the latest build's startup path.
 It is not proof that every runtime path is safe: it did not join a client,
 exercise gameplay, or establish that all client-only references are unreachable
 under every code path. In particular, common item sources including `VoidTome`,
