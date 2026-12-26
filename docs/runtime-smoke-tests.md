@@ -12,12 +12,19 @@ existing Cosmic Potion cooldown after its test.
    long-duration effect. Drink it once. Expected: the effect duration is
    extended and the cooldown starts at 2400 ticks.
 3. Observe the `CosmicPotion` persistent value during play (or rerun the
-   self-test between observations). Expected: it falls by one per server tick,
-   reaches zero after 2400 ticks, and then the next Astral Potion use follows
-   the ready path rather than clearing effects.
-4. Equip quartz ring, adventure charm, despair insignia, and explorer scroll
-   using the corresponding Trinkets slots. Expected: each item is accepted by
-   its slot and applies its expected armor/luck, attack, or movement bonuses.
+   self-test between observations). Expected: it falls by three per server tick
+   while the player has no active effects, or one per tick while effects remain;
+   it reaches zero and the next Astral Potion use follows the ready path rather
+   than clearing effects.
+4. Compare quartz ring, adventure charm, despair insignia, and explorer scroll
+   against upstream in a client world: record attributes before/after equip and
+   after removal, then test their special conditions. Baseline port modifiers
+   are Quartz Ring: +2 armor/+1.5 luck; Adventure Charm: +2 attack damage/+10%
+   attack speed; Explorer Scroll: +8% base movement speed; Despair Insignia:
+   +4 attack damage/+16% attack speed/+5% movement speed/−5% knockback
+    resistance. The source parity suite checks the upstream conditional luck,
+    slot/equip rules, fall reduction, loot marker, and rarity/resistance behavior.
+    Verify each listed behavior in a live client before claiming runtime parity.
 5. In a hardcore test world as the Cursed One, equip the legacy Desolation Ring,
    use a Bless Stone marked for hardcore, and check the equipped slot. Expected:
    the legacy ring is replaced by the add-on Bless Ring and the activation
@@ -218,6 +225,116 @@ existing Cosmic Potion cooldown after its test.
      own start and sustained-flight checks; no add-on mixin or chest-slot
      mutation is involved. A live client plus dedicated-server test is still
      required: only source-level checks and `compileJava` have been run.
+
+16. In a disposable client world, exercise the combat trinkets against the
+    upstream behavior, not just their current port source. For the Hunter Scroll,
+    kill two monsters of the same type and one of a new type while wearing it:
+    the count should rise for each monster kill, while the species multiplier
+    should count distinct types; killing a non-monster must not update either
+    value. For Night Scroll, test the Cursed One and Blessed One in darkness,
+    full brightness, and Darkness effect conditions; record attack damage,
+    received damage, and healing on an accepted hit. For Bless/Broken Rings,
+    verify cursed/blessed equip exclusions, bound unequip behavior, betrayal
+    progression, and replacement at the duration limit. For Revival Leaf,
+    test Wither/fire/projectile damage, poison removal and application, healing,
+    crop growth, active-ability XP/cooldown, and its upstream flight/nearby
+    poisoned-entity bookkeeping. For Scorched Charm, check its upstream EPIC,
+    fire-resistant item properties, cursed/blessed equip restriction, fire
+    immunity chance (doubled in lava), and lava movement/healing. For Thunder
+    Scroll, test its cursed/blessed equip restriction, lightning handling, and
+    its upstream sword-sweep/armor-dependent damage behavior rather than
+    assuming the port's thunderstorm speed/strength modifiers are equivalent.
+     The source parity suite covers Scorched Charm's upstream properties,
+     cursed/blessed interfaces and lava movement; Thunder Scroll's cursed status,
+     equip checks and damage formula; and Revival Leaf's
+     `RevivingPoisoned` marker and flight slowdown. These checks are not live
+     gameplay results.
+
+17. Equip the Cursed XP Scroll as the Cursed One and verify another player
+    cannot equip it. Use it to toggle active state and absorption/extraction
+    mode; save/reload and move it between slots to check that both flags stay on
+    the item. In each mode, observe XP after several 20-tick intervals and at
+    the storage cap, then toggle off and confirm no further XP is absorbed or
+    extracted. Repeat with zero stored XP and verify there is no negative XP
+    mutation. Compare the tooltip mode to the actual effect. The current source
+     tests pin the tag defaults and server-side interval, but live state,
+     synchronization, and XP boundary behavior remain unverified.
+
+18. Test the four remaining scroll/charm/spellstone items against upstream.
+    For Survivor Scroll, cross its 40% health threshold in both directions,
+    check attack/armor-toughness modifiers, block reach, food-use time, bright
+    area healing, and +0.1 block-breaking speed. For Hell Blade Charm, check
+    EPIC/fire-resistant and craft-remainder properties, its armor and toughness
+    penalties, equip cooldown and unequip lock, damage/resistance effects, and
+    Nemesis kill behavior. For Earth Promise, verify ring-slot placement,
+    cursed-or-blessed equip eligibility, armor/toughness, mining speed, Fortune,
+    and lethal-hit cooldown/mitigation. For Lost Engine, test its listed damage
+    immunities/resistances, gravity and critical-hit modifiers, cooldown
+    acceleration, golem targeting, jump/crouch dash, and lightning punishment.
+    Confirm that the port's active-ability action has no upstream equivalent.
+     The source parity suite checks these upstream behaviors, including Survivor
+     Scroll mining speed, Hell Blade Charm properties/modifiers/combat effects,
+     Earth Promise slot/equip/mining/Fortune/lethal-hit behavior, and Lost Engine
+     damage/passive behavior. These scenarios are not yet live-tested; note the
+     documented Fabric/API limitations before interpreting results as exact
+     parity.
+
+19. Test consumables and static items in a disposable inventory. For Bless
+    Potion, try the blessed/cursed eligibility paths, include an eligible
+    `BlessNextSpawn` state, and verify only harmful effects are removed and the
+    resulting resistance durations match the removed-effect count. For Astral
+    Potion, check duration extension, the 2400-tick cooldown, the 3-per-tick
+    decay with no effects versus 1-per-tick with effects, charged feedback, and
+    stack-tag persistence. Eat Ichoroot and Ichor Curse Bottle and check their
+    effect durations, Ichor transfer, blessed absorption bonus, empty-bottle
+    return, and foil glint. Verify Pure Heart's single-stack cursed/blessed
+    behavior; confirm The Repentance disappears on inventory tick and compare
+    its stack limit; check the IDs/properties of Ichor Droplet, Earth Heart
+    Fragment, and The Bless. Current source tests identify Bless Potion's
+    missing `BlessNextSpawn` eligibility, Astral Potion's sound/decay/tag
+    differences, The Repentance's stack-limit mismatch, and the bottle's
+     source-level checks now pass for these behaviors. This group has not been
+     live-tested.
+
+20. Test Bless Stone, Sanguinary Handbook, Forger Crystal/Gem, and Primeval
+    Cube. Exercise Bless Stone with a Desolation Ring and a Cursed Ring, verify
+    the new Bless Ring's initialized level, then test use with no equipped
+    target ring and compare consumption/effects and tooltip text. Equip the
+    Sanguinary Handbook and a pet; verify the pet receives the upstream speed
+    and damage bonuses and inspect its displayed name/tooltip against upstream.
+     Forger Crystal and Forger Gem now have item implementations and charm-slot
+     registration; test their equip and anvil behavior. For Primeval Cube, test the
+    upstream minimum crafting dimensions and recipe behavior when unrelated
+    extra items occupy the grid, then perform the in-world activation and
+     transformation with the required block beneath it. Source parity checks
+     cover Bless Stone recipe/use/tooltip behavior, Sanguinary pet hooks, Forger
+     trinket/anvil behavior, and Primeval Cube recipe dimensions/extra-item
+     handling. No live test has been run.
+
+21. Test the blessing/justice/crystal items. Apply Bless Amplifier to an
+    enchanted item and check representative outcomes (Sharpness V → VIII,
+    Unbreaking II → IV), then verify Mending does not change and unsafe grids
+    are rejected. As the Cursed One, carry False Justice and verify the
+    `false_justice` damage type is used; repeat without the item and as a
+    non-Cursed-One to ensure ordinary damage remains unchanged. Verify Sacred
+    Crystal's cursed/blessed transition markers and that it has no foil/use
+     behavior. The Bless now has the upstream weapon implementation; test that
+     it can be equipped/used as expected, then test its combat, fire-clearing,
+     recovery, and beneficial-effect-removal behavior. Source parity checks
+     cover False Justice damage retagging and The Bless's item properties,
+     stats, and use/hit effects. These gameplay checks have not been run.
+
+The source-level upstream parity suites are run with:
+
+```powershell
+python -m unittest tools.test_attribute_trinket_parity tools.test_consumable_item_parity tools.test_combat_trinket_parity tools.test_spellstone_trinket_parity tools.test_remaining_item_parity tools.test_blessing_item_parity
+```
+
+**Latest parity-review result:** 177 test methods passed with no failures or
+errors. The upstream checkout is read from
+`G:/projects/enigmatic-addons-upstream-reference` by default where needed.
+These tests are source-level checks and do not replace the live client scenarios
+above; known Fabric/API limitations are documented with the applicable items.
 
 Static/resource checks and the compile gate are run with:
 
