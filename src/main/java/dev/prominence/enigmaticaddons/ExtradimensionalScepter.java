@@ -42,6 +42,12 @@ public final class ExtradimensionalScepter extends ItemBase {
         return stack.getTag() != null && stack.getTag().getBoolean(COMBAT_MODE_TAG);
     }
 
+    // Upstream Helper.getOverheatCooldown: creative 20, otherwise the configured
+    // value whose default is 150. This port has no config, so non-creative keeps 150.
+    private static int overheatCooldown(Player player) {
+        return player.getAbilities().instabuild ? 20 : 150;
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable(isCombatMode(stack)
@@ -98,7 +104,7 @@ public final class ExtradimensionalScepter extends ItemBase {
                     point.x + 0.2, point.y + 0.2, point.z + 0.2);
             targets = level.getEntitiesOfClass(LivingEntity.class, scan,
                     target -> target != user && user.canAttack(target) && !(target instanceof Player)
-                            && user.getHealth() * 5.0 > target.getHealth());
+                            && (((Player) user).getAbilities().instabuild || user.getHealth() * 5.0 > target.getHealth()));
             if (!targets.isEmpty() || level.getBlockState(net.minecraft.core.BlockPos.containing(point)).canOcclude()) break;
             point = point.add(step);
         }
@@ -112,7 +118,11 @@ public final class ExtradimensionalScepter extends ItemBase {
                     ? Integer.MAX_VALUE : before + increment);
             int threshold = Math.max((int) Math.floor(target.getHealth() * 20.0), 200);
             if (before > threshold / 2) {
-                target.hurt(level.damageSources().playerAttack((Player) user), (float) (attack / 4.0));
+                // Upstream: SuperAddonHandler.damageSource(target, FELL_OUT_OF_WORLD, user),
+                // which is target.damageSources().source(FELL_OUT_OF_WORLD, user).
+                target.hurt(level.damageSources().source(
+                        net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD, user),
+                        (float) (attack / 4.0));
             }
         }
     }
@@ -182,7 +192,7 @@ public final class ExtradimensionalScepter extends ItemBase {
                 || level.isClientSide()) return;
         int elapsed = getUseDuration(stack) - timeLeft;
         stack.hurtAndBreak(elapsed / 8, player, p -> p.broadcastBreakEvent(player.getUsedItemHand()));
-        player.getCooldowns().addCooldown(this, 30 + elapsed / 5);
+        player.getCooldowns().addCooldown(this, overheatCooldown(player) / 5 + elapsed / 5);
         player.swing(player.getUsedItemHand());
     }
 
@@ -192,7 +202,7 @@ public final class ExtradimensionalScepter extends ItemBase {
                 && !level.isClientSide()) {
             stack.hurtAndBreak(getUseDuration(stack) / 8, player,
                     p -> p.broadcastBreakEvent(player.getUsedItemHand()));
-            player.getCooldowns().addCooldown(this, 150);
+            player.getCooldowns().addCooldown(this, overheatCooldown(player));
             level.playSound(null, player.blockPosition(), SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.PLAYERS);
             player.swing(player.getUsedItemHand());
         }
