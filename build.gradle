@@ -4,6 +4,13 @@ plugins {
 
 version = '0.1.0-alpha.1'
 
+loom {
+    mixin {
+        defaultRefmapName = 'enigmaticaddons.refmap.json'
+        useLegacyMixinAp = true
+    }
+}
+
 def modsDirectory = providers.gradleProperty('prominenceModsDir').orElse('local-mods')
 def installedMod = { String filename ->
     def jar = file("${modsDirectory.get()}/${filename}")
@@ -16,6 +23,7 @@ def installedMod = { String filename ->
 dependencies {
     minecraft 'com.mojang:minecraft:1.20.1'
     mappings loom.officialMojangMappings()
+    annotationProcessor 'net.fabricmc:sponge-mixin:0.17.4+mixin.0.8.7'
     modImplementation 'net.fabricmc:fabric-loader:0.19.5'
     modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.13+1.20.1'
     modImplementation installedMod('enigmaticlegacy-1.20.1-fabric-1.0.0.jar')

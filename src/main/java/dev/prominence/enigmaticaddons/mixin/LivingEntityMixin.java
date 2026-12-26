@@ -60,7 +60,7 @@ public abstract class LivingEntityMixin {
             method = "actuallyHurt",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/CombatTracker;recordDamage(Lnet/minecraft/world/damagesource/DamageSource;F)V"
+                    target = "Lnet/minecraft/world/damagesource/CombatTracker;recordDamage(Lnet/minecraft/world/damagesource/DamageSource;F)V"
             ),
             ordinal = 0
     )

@@ -1,6 +1,7 @@
 {
   "required": true,
   "package": "dev.prominence.enigmaticaddons.mixin",
+  "refmap": "enigmaticaddons.refmap.json",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "SurvivorFoodUseMixin",
