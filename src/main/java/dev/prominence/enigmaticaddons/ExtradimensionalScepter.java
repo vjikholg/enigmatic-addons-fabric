@@ -5,6 +5,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -106,6 +107,7 @@ public final class ExtradimensionalScepter extends ItemBase {
         int increment = 2 * (int) Math.floor(Math.sqrt(Math.max((user.getHealth() + attack) * 5.0, 0.0)));
         for (LivingEntity target : targets) {
             int before = readCombatCounter(target);
+            if (before < 0) continue;
             writeCombatCounter(target, before > Integer.MAX_VALUE - increment
                     ? Integer.MAX_VALUE : before + increment);
             int threshold = Math.max((int) Math.floor(target.getHealth() * 20.0), 200);
@@ -115,18 +117,55 @@ public final class ExtradimensionalScepter extends ItemBase {
         }
     }
 
+    /**
+     * Reads the persisted combat counter. Returns -1 for malformed or
+     * ambiguous tags so callers fail closed instead of rewriting bad state.
+     */
     private static int readCombatCounter(LivingEntity target) {
         String prefix = COMBAT_COUNTER + ":";
-        for (String tag : java.util.List.copyOf(target.getTags())) {
-            if (tag.startsWith(prefix)) {
-                try {
-                    return Math.max(0, Integer.parseInt(tag.substring(prefix.length())));
-                } catch (NumberFormatException ignored) {
-                    return 0;
-                }
+        int value = 0;
+        boolean found = false;
+        for (String tag : target.getTags()) {
+            if (!tag.startsWith(prefix)) continue;
+            int parsed;
+            try {
+                parsed = Integer.parseInt(tag.substring(prefix.length()));
+            } catch (NumberFormatException ignored) {
+                return -1;
             }
+            if (parsed < 0) return -1;
+            if (found && parsed != value) return -1;
+            value = parsed;
+            found = true;
         }
-        return 0;
+        return found ? value : 0;
+    }
+
+    /**
+     * Mirrors upstream ExtradimensionalScepter#onTick server charge decay.
+     * Called from the LivingEntity.tick HEAD mixin injection.
+     * The overcharge branch is intentionally not ported: upstream deletes the
+     * target and creates a PermanentItemEntity carrying its serialized data,
+     * which could delete or duplicate a live entity or capture. Overcharged
+     * entities are therefore left untouched.
+     */
+    public static void tickCombatCounter(LivingEntity target) {
+        if (target.level().isClientSide() || !target.isAlive()) return;
+        int counter = readCombatCounter(target);
+        if (counter <= 0) return;
+        int threshold = Math.max(Mth.floor(target.getHealth() * 20.0F), 200);
+        if (counter > threshold) return;
+        int decrement = Math.max(1, Mth.ceil(Math.pow(threshold, 0.3)));
+        int next = Math.max(0, counter - decrement);
+        if (next == 0) removeCombatCounter(target);
+        else writeCombatCounter(target, next);
+    }
+
+    private static void removeCombatCounter(LivingEntity target) {
+        String prefix = COMBAT_COUNTER + ":";
+        for (String tag : java.util.List.copyOf(target.getTags())) {
+            if (tag.startsWith(prefix)) target.removeTag(tag);
+        }
     }
 
     private static void writeCombatCounter(LivingEntity target, int value) {

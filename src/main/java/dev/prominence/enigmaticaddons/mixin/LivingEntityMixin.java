@@ -1,6 +1,7 @@
 package dev.prominence.enigmaticaddons.mixin;
 
 import dev.prominence.enigmaticaddons.AddonGameplay;
+import dev.prominence.enigmaticaddons.ExtradimensionalScepter;
 import dev.prominence.enigmaticaddons.FrostEnchantment;
 import dev.prominence.enigmaticaddons.AddonItemHooks;
 import dev.prominence.enigmaticaddons.CurseBoost;
@@ -26,6 +27,7 @@ public abstract class LivingEntityMixin {
     @Inject(method = "tick", at = @At("HEAD"))
     private void addons$infectedTick(CallbackInfo ci) {
         LivingEntity self = (LivingEntity) (Object) this;
+        ExtradimensionalScepter.tickCombatCounter(self);
         if (!self.level().isClientSide && self.getTags().contains("enigmaticaddons_ichor_infected"))
             AddonGameplay.updateInfectedHealth(self);
     }
