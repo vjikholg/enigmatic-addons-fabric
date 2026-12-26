@@ -1,4 +1,4 @@
-﻿{
+{
   "parent": "enigmaticlegacy:recipes/root",
   "rewards": { "recipes": [ "enigmaticaddons:hunter_scroll" ] },
   "criteria": {

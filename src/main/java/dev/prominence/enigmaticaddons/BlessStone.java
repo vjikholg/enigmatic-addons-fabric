@@ -7,6 +7,8 @@ import com.aizistral.enigmaticlegacy.helpers.ItemNBTHelper;
 import com.aizistral.enigmaticlegacy.items.generic.ItemBase;
 import com.aizistral.enigmaticlegacy.registries.EnigmaticItems;
 import com.aizistral.enigmaticlegacy.fabric.TrinketsCompat;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -56,27 +58,36 @@ public final class BlessStone extends ItemBase implements ICursed {
 
         ItemLoreHelper.addLocalizedString(list, "tooltip.enigmaticlegacy.void");
         ItemLoreHelper.indicateCursedOnesOnly(list);
+        list.add(Component.translatable("tooltip.enigmaticlegacy.worthyOnesOnly4").withStyle(ChatFormatting.DARK_RED)
+                .append(Component.literal(" " + SuperpositionHandler.getSufferingTime(Minecraft.getInstance().player))
+                        .withStyle(ChatFormatting.LIGHT_PURPLE)));
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack item = player.getItemInHand(hand);
         if (level.getLevelData().isHardcore() && SuperpositionHandler.isTheCursedOne(player) && ItemNBTHelper.getBoolean(item, "Hardcore", false)) {
-            var equippedRings = TrinketsCompat.getEquipped(
-                    player, stack -> stack.is(EnigmaticItems.DESOLATION_RING));
+            var equippedRings = TrinketsCompat.getEquipped(player, stack -> stack.is(EnigmaticItems.CURSED_RING));
             if (equippedRings.isEmpty()) {
-                player.swing(hand);
+                if (!level.isClientSide()) {
+                    player.swing(hand);
+                }
                 return InteractionResultHolder.pass(item);
             }
             if (!level.isClientSide()) {
-                var equipped = equippedRings.get(0);
-                var slot = equipped.getA();
-                slot.inventory().setItem(slot.index(), EnigmaticAddons.BLESS_RING.getDefaultInstance());
+                for (var entry : equippedRings) {
+                    var slot = entry.getA();
+                    slot.inventory().setItem(slot.index(), EnigmaticAddons.BLESS_RING.getDefaultInstance());
+                    BlessRing.setBlessLevel(player, slot.inventory().getItem(slot.index()));
+                }
+                var desolationRing = EnigmaticItems.DESOLATION_RING;
+                SuperpositionHandler.destroyCurio(player, desolationRing);
                 level.playSound(null, player.blockPosition(), SoundEvents.WITHER_DEATH, SoundSource.PLAYERS, 1.0F, 0.5F);
                 SuperpositionHandler.setPersistentBoolean(player, "DestroyedCursedRing", true);
                 player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 200));
                 player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 10));
                 player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200));
+                player.swing(hand);
                 player.getInventory().removeItem(item);
                 LightningBolt lightningbolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(level);
                 if (lightningbolt != null) {
@@ -96,7 +107,6 @@ public final class BlessStone extends ItemBase implements ICursed {
                 ((ServerLevel) level).sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY(0.75), player.getZ(), 24, 0.0, 0.0, 0.0, 0.1D);
                 ((ServerLevel) level).sendParticles(ParticleTypes.WITCH, player.getX(), player.getY(0.75), player.getZ(), 24, 0.0, 0.0, 0.0, 0.05D);
             }
-            player.swing(hand);
             return InteractionResultHolder.success(item);
         }
         return InteractionResultHolder.pass(item);

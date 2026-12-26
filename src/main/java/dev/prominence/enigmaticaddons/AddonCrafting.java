@@ -211,8 +211,6 @@ public final class AddonCrafting {
                     sea++;
                 } else if (stack.is(EnigmaticItems.EARTH_HEART)) {
                     earth++;
-                } else if (!stack.isEmpty()) {
-                    return ItemStack.EMPTY;
                 }
             }
             return stones == 6 && gold == 1 && earth == 1 && sea == 1 ? cube : ItemStack.EMPTY;
@@ -220,7 +218,7 @@ public final class AddonCrafting {
 
         @Override
         public boolean canCraftInDimensions(int width, int height) {
-            return width * height >= 9;
+            return width * height >= 2;
         }
 
         @Override

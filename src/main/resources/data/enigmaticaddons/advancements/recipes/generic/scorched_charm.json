@@ -1,4 +1,4 @@
-﻿{
+{
   "parent": "enigmaticlegacy:recipes/root",
   "rewards": { "recipes": [ "enigmaticaddons:scorched_charm" ] },
   "criteria": {

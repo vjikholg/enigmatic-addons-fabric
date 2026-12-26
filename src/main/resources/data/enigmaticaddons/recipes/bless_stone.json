@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ISI",
+    "SXS",
+    "GPG"
+  ],
+  "key": {
+    "I": {
+      "item": "enigmaticaddons:ichor_droplet"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "S": {
+      "item": "enigmaticaddons:sacred_crystal"
+    },
+    "X": {
+      "item": "enigmaticlegacy:cursed_stone"
+    },
+    "P": {
+      "item": "enigmaticaddons:pure_heart"
+    }
+  },
+  "result": {
+    "item": "enigmaticaddons:bless_stone"
+  }
+}

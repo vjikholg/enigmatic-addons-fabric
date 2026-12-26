@@ -34,11 +34,11 @@ public final class EnigmaticAddons implements ModInitializer {
             new AttributeTrinket.Bonus(Attributes.ATTACK_SPEED, 0.1, MULTIPLY_TOTAL));
     public static final ItemBaseCurio EXPLORER_SCROLL = new AttributeTrinket(Rarity.COMMON,
             new AttributeTrinket.Bonus(Attributes.MOVEMENT_SPEED, 0.08, AttributeModifier.Operation.MULTIPLY_BASE));
-    public static final ItemBaseCurio DESPAIR_INSIGNIA = new AttributeTrinket(Rarity.EPIC,
+    public static final ItemBaseCurio DESPAIR_INSIGNIA = new AttributeTrinket(Rarity.RARE,
             new AttributeTrinket.Bonus(Attributes.ATTACK_DAMAGE, 4, ADDITION),
             new AttributeTrinket.Bonus(Attributes.ATTACK_SPEED, 0.16, MULTIPLY_TOTAL),
             new AttributeTrinket.Bonus(Attributes.MOVEMENT_SPEED, 0.05, MULTIPLY_TOTAL),
-            new AttributeTrinket.Bonus(Attributes.KNOCKBACK_RESISTANCE, -0.05, MULTIPLY_TOTAL));
+            new AttributeTrinket.Bonus(Attributes.KNOCKBACK_RESISTANCE, -0.05, MULTIPLY_TOTAL)).fireResistant();
     public static final ItemBaseCurio EARTH_PROMISE = new EarthPromise();
     public static final ItemBaseCurio LOST_ENGINE = new LostEngine();
     public static final ItemBaseCurio ILLUSION_LANTERN = new IllusionLantern();
@@ -56,12 +56,12 @@ public final class EnigmaticAddons implements ModInitializer {
     public static final Item EARTH_HEART_FRAGMENT = new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
     public static final Item BLESS_AMPLIFIER = new BlessAmplifier();
     public static final Item FALSE_JUSTICE = new FalseJustice();
-    public static final Item FORGER_CRYSTAL = new Item(new Item.Properties().rarity(Rarity.RARE));
-    public static final Item FORGER_GEM = new Item(new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final ItemBaseCurio FORGER_CRYSTAL = new ForgerCrystal();
+    public static final ItemBaseCurio FORGER_GEM = new ForgerGem();
     public static final Item ICHOR_CURSE_BOTTLE = new IchorCurseBottle();
     public static final Item SACRED_CRYSTAL = new SacredCrystal();
     public static final Item SANGUINARY_HANDBOOK = new SanguinaryHandbook();
-    public static final Item THE_BLESS = new Item(new Item.Properties().rarity(Rarity.EPIC));
+    public static final Item THE_BLESS = new TheBless();
     public static final Item THE_REPENTANCE = new TheRepentance();
     public static final Item BLESS_STONE = new BlessStone();
 
@@ -71,6 +71,8 @@ public final class EnigmaticAddons implements ModInitializer {
 
     private static ItemBaseCurio registerTrinket(String name, ItemBaseCurio item) {
         TrinketsApi.registerTrinket(item, item);
+        ResourceLocation id = new ResourceLocation(MOD_ID, name);
+        if (BuiltInRegistries.ITEM.containsKey(id)) return item;
         return (ItemBaseCurio) registerItem(name, item);
     }
 
@@ -112,7 +114,9 @@ public final class EnigmaticAddons implements ModInitializer {
         registerItem("bless_amplifier", BLESS_AMPLIFIER);
         registerItem("false_justice", FALSE_JUSTICE);
         registerItem("forger_crystal", FORGER_CRYSTAL);
+        registerTrinket("forger_crystal", FORGER_CRYSTAL);
         registerItem("forger_gem", FORGER_GEM);
+        registerTrinket("forger_gem", FORGER_GEM);
         registerItem("ichor_curse_bottle", ICHOR_CURSE_BOTTLE);
         registerItem("sacred_crystal", SACRED_CRYSTAL);
         registerItem("sanguinary_handbook", SANGUINARY_HANDBOOK);

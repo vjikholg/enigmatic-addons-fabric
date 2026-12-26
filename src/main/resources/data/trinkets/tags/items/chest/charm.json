@@ -20,6 +20,14 @@
     {
       "id": "enigmaticaddons:revival_leaf",
       "required": false
+    },
+    {
+      "id": "enigmaticaddons:forger_crystal",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:forger_gem",
+      "required": false
     }
   ]
 }

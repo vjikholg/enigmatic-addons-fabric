@@ -71,6 +71,20 @@ public final class BlessRing extends ItemBaseCurio {
             player.playNotifySound(SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.6F, 0.0F);
         }
     }
+    public static final float[] BLESS_PROGRESSES = {0.0F, 10.0F, 25.0F, 45.0F, 75.0F, 99.5F, 200F};
+
+    public static void setBlessLevel(Player player, ItemStack stack) {
+        double suffering = SuperpositionHandler.getSufferingFraction(player) * 100;
+        int level = 0;
+        while (level < BLESS_PROGRESSES.length && suffering >= BLESS_PROGRESSES[level]) level++;
+        stack.getOrCreateTag().putInt(LEVEL, Math.min(6, Math.max(1, level)));
+    }
+
+    public static boolean hasBlessRing(Player player) {
+        return SuperpositionHandler.getPersistentBoolean(player, "BlessNextSpawn", false)
+                || SuperpositionHandler.hasCurio(player, EnigmaticAddons.BLESS_RING);
+    }
+
     public static boolean isBlessed(Player player) {
         return SuperpositionHandler.hasCurio(player, EnigmaticAddons.BLESS_RING)
                 && !SuperpositionHandler.isTheCursedOne(player);
