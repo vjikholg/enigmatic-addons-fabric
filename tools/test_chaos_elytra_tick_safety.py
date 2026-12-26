@@ -20,9 +20,23 @@ class ChaosElytraTickSafetyTest(unittest.TestCase):
         for forbidden in ("getEntitiesOfClass", "damageSources()", ".hurt(", "for (LivingEntity"):
             self.assertNotIn(forbidden, tick)
 
-    def test_guarded_descent_damage_is_documented_as_unported(self):
-        self.assertIn("guarded descent/fall events", SOURCE)
-        self.assertIn("remains unported", SOURCE)
+    def test_impact_is_not_inferred_without_server_boost_state(self):
+        self.assertIn("no server-authoritative", SOURCE)
+        self.assertIn("boost-state packet/API", SOURCE)
+        self.assertNotIn("chaosDescending", SOURCE)
+        self.assertNotIn("TransientPlayerData", SOURCE)
+
+    def test_impact_blockers_and_ordinary_fall_safety_are_documented(self):
+        docs = (ROOT / "docs/runtime-smoke-tests.md").read_text(encoding="utf-8")
+        section = docs.split("\n15a.", 1)[0].split("\n15.", 1)[1]
+        for expected in (
+            "isElytraBoosting()",
+            "no boost-state packet or server-readable transient flag",
+            "no equivalent server fall-event",
+            "descending-power exponent/cooldown values",
+            "no impact attack runs, including on ordinary falls",
+        ):
+            self.assertIn(expected, section)
 
     def test_server_side_guard_is_retained(self):
         tick = tick_body()

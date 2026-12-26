@@ -58,8 +58,9 @@ public final class ChaosElytra extends ItemBaseCurio {
                         player.getLookAngle().z * 0.12);
             }
             stack.hurtAndBreak(1, player, wearer -> wearer.broadcastBreakEvent(EquipmentSlot.CHEST));
-            // Upstream deals area damage only during guarded descent/fall events;
-            // that impact behavior remains unported, so crouch-flight has no AoE.
+            // Do not infer the upstream transient boost state from crouching,
+            // fall-flying, or movement: this port has no server-authoritative
+            // boost-state packet/API, so guarded descent impact remains unported.
         }
     }
 }
