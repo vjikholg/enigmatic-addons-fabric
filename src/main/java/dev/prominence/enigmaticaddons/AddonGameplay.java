@@ -12,6 +12,10 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.LivingEntity;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import com.aizistral.enigmaticlegacy.handlers.SuperpositionHandler;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -39,6 +43,14 @@ public final class AddonGameplay {
     }
 
     public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(server ->
+                server.getPlayerList().getPlayers().forEach(AddonPotion::tickCosmicCooldown));
+        ServerLivingEntityEvents.AFTER_DEATH.register((victim, source) -> {
+            if (victim instanceof Monster && source.getEntity() instanceof LivingEntity attacker) {
+                var stack = SuperpositionHandler.getCurioStack(attacker, EnigmaticAddons.HUNTER_SCROLL);
+                if (stack != null && !stack.isEmpty()) HunterScroll.recordKill(stack, victim);
+            }
+        });
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if (entity instanceof Mob mob) CurseGoals.install(mob);
         });

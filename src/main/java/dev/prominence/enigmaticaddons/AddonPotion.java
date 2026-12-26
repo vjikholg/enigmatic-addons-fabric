@@ -6,6 +6,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
@@ -16,6 +17,7 @@ public final class AddonPotion extends ItemBasePotion {
     public enum Kind { BLESS, ASTRAL }
 
     private final Kind kind;
+    private static final String COSMIC_COOLDOWN = "CosmicPotion";
 
     public AddonPotion(Kind kind) {
         super(getDefaultProperties().stacksTo(1).rarity(Rarity.EPIC));
@@ -39,10 +41,10 @@ public final class AddonPotion extends ItemBasePotion {
             int duration = BlessRing.isBlessed(player) ? 1800 + 480 * removed : 1200 + 300 * removed;
             player.addEffect(new MobEffectInstance(AddonGameplay.PURE_RESISTANCE, duration, 1));
         } else {
-            int cooldown = SuperpositionHandler.getPersistentInteger(player, "CosmicPotion", 0);
+            int cooldown = SuperpositionHandler.getPersistentInteger(player, COSMIC_COOLDOWN, 0);
             if (cooldown <= 0) {
                 if (player.getActiveEffects().isEmpty()) return;
-                SuperpositionHandler.setPersistentInteger(player, "CosmicPotion", 2400);
+                SuperpositionHandler.setPersistentInteger(player, COSMIC_COOLDOWN, 2400);
                 for (MobEffectInstance effect : new ArrayList<>(player.getActiveEffects())) {
                     if (effect.getDuration() > 0) {
                         MobEffectInstance extended = new MobEffectInstance(effect.getEffect(),
@@ -53,10 +55,19 @@ public final class AddonPotion extends ItemBasePotion {
                     }
                 }
             } else {
-                SuperpositionHandler.removePersistentTag(player, "CosmicPotion");
+                SuperpositionHandler.removePersistentTag(player, COSMIC_COOLDOWN);
                 player.removeAllEffects();
                 player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 600));
             }
         }
+    }
+
+    static int tickCosmicCooldown(ServerPlayer player) {
+        int remaining = SuperpositionHandler.getPersistentInteger(player, COSMIC_COOLDOWN, 0);
+        if (remaining <= 0) return 0;
+        remaining--;
+        if (remaining == 0) SuperpositionHandler.removePersistentTag(player, COSMIC_COOLDOWN);
+        else SuperpositionHandler.setPersistentInteger(player, COSMIC_COOLDOWN, remaining);
+        return remaining;
     }
 }

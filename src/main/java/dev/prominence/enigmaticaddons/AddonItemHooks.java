@@ -1,9 +1,11 @@
 package dev.prominence.enigmaticaddons;
 
 import com.aizistral.enigmaticlegacy.handlers.SuperpositionHandler;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 
 public final class AddonItemHooks {
     private AddonItemHooks() {}
@@ -41,6 +43,8 @@ public final class AddonItemHooks {
                     || source.is(DamageTypes.HOT_FLOOR) || source.is(DamageTypes.LAVA)) return 0.0F;
             if (victim.getRandom().nextFloat() < (victim.isInLava() ? 0.2F : 0.1F)) return 0.0F;
         }
+        if (SuperpositionHandler.hasCurio(victim, EnigmaticAddons.THUNDER_SCROLL)
+                && source.is(DamageTypes.LIGHTNING_BOLT)) return 0.0F;
         if (SuperpositionHandler.hasCurio(victim, EnigmaticAddons.QUARTZ_RING)
                 && (source.is(DamageTypes.MAGIC) || source.is(DamageTypes.INDIRECT_MAGIC)
                 || source.is(DamageTypes.WITHER) || source.is(DamageTypes.DRAGON_BREATH))) {
@@ -50,6 +54,10 @@ public final class AddonItemHooks {
     }
 
     public static void afterDamage(LivingEntity victim, DamageSource source, float amount) {
+        // Illusion Lantern damage sharing is intentionally disabled until the hurt pipeline
+        // can expose a verified mitigated damage amount and reduce the wearer's damage at the
+        // same stage. Sharing from this post-return hook causes collateral damage without
+        // reducing incoming damage, and nested hurt calls can trigger unrelated damage hooks.
         if (!victim.level().isClientSide && amount > 0 && source.getEntity() instanceof net.minecraft.world.entity.player.Player player
                 && SuperpositionHandler.isTheCursedOne(player) && SuperpositionHandler.hasCurio(player, EnigmaticAddons.NIGHT_SCROLL)) {
             player.heal(amount * 0.08F * NightScroll.strength(player));
@@ -63,10 +71,14 @@ public final class AddonItemHooks {
                 && SuperpositionHandler.hasCurio(attacker, EnigmaticAddons.SCORCHED_CHARM)) {
             attacker.heal(amount * 0.2F);
         }
+        if (!victim.level().isClientSide && amount > 0
+                && victim instanceof Player wearer
+                && ThunderScroll.has(wearer)
+                && source.getEntity() instanceof LivingEntity attacker
+                && attacker != victim
+                && victim.getRandom().nextFloat() < ThunderScroll.STRIKE_CHANCE
+                && victim.level() instanceof ServerLevel serverLevel) {
+            ThunderScroll.strike(serverLevel, attacker);
+        }
     }
 }
-
-
-
-
-
