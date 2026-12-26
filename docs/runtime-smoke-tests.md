@@ -1,0 +1,254 @@
+# Runtime smoke tests
+
+Run these in a disposable test world with the local Fabric port and its required
+mods loaded. The command requires operator permission and restores the player's
+existing Cosmic Potion cooldown after its test.
+
+1. Run `/enigmaticaddons selftest`. Expected: one pass chat line. It checks
+   the restored registry ids, Trinkets registration, and the cooldown transition
+   `2 -> 1 -> 0`. The server command does not check client textures; inspect
+   those separately in step 7.
+2. In a test world, give yourself `enigmaticaddons:astral_potion` and a
+   long-duration effect. Drink it once. Expected: the effect duration is
+   extended and the cooldown starts at 2400 ticks.
+3. Observe the `CosmicPotion` persistent value during play (or rerun the
+   self-test between observations). Expected: it falls by one per server tick,
+   reaches zero after 2400 ticks, and then the next Astral Potion use follows
+   the ready path rather than clearing effects.
+4. Equip quartz ring, adventure charm, despair insignia, and explorer scroll
+   using the corresponding Trinkets slots. Expected: each item is accepted by
+   its slot and applies its expected armor/luck, attack, or movement bonuses.
+5. In a hardcore test world as the Cursed One, equip the legacy Desolation Ring,
+   use a Bless Stone marked for hardcore, and check the equipped slot. Expected:
+   the legacy ring is replaced by the add-on Bless Ring and the activation
+   effects occur once.
+6. Kill a monster while wearing the Hunter Scroll. Expected: its saved kill
+   counter increases once and the species list includes that mob type.
+7. Reload resources and inspect the earth promise, pearl, hellblade, lost
+   engine, repentance, and thunder scroll item icons. Expected: no missing
+   texture warnings or purple/black missing-texture icons.
+8. For the Soul Flame Ball client lifecycle, launch a client world with the
+   mod and required dependencies, equip the Illusion Lantern, and wait at least
+   60 ticks. Expected: up to five soul flame balls appear around the player,
+   display the item renderer and soul-fire particle trail, and remain visible
+   while orbiting. Cause the player to damage a nearby mob; expected: a ball
+   homes toward the mob and disappears on impact. Also test leaving the world
+   and reconnecting while balls are active; expected: no client crash or
+   permanently visible projectile. The renderer is registered in the
+   `AddonClient` client entrypoint via Fabric's `EntityRendererRegistry`, while
+   the entity type is registered by the common `EnigmaticAddons` initializer.
+   `SoulFlameBall.tick()` runs its combat, lifetime, and removal decisions on
+   the server only; the client tick is limited to particles and normal entity
+   interpolation. This avoids client-side removal based on an unsynchronized
+   lifetime counter. A live client run is still required to verify rendering
+    and tracking behavior; compile success alone does not prove runtime visuals.
+9. Give yourself two `enigmaticaddons:extradimensional_scepter` stacks in
+   separate hands or inventory slots. Sneak-use one while it is off cooldown.
+   Expected: it switches from transport mode to combat mode and plays the
+   enabled feedback; its tooltip/state should remain combat mode after moving
+   it between slots and saving/reloading the world. Sneak-use it again and
+   confirm it returns to transport mode with the disabled feedback. Verify the
+    second stack remains in its original mode throughout. While the first scepter
+    is on cooldown or fully broken, sneak-use must not change its mode. This
+    matches upstream's per-stack `CombatMode` tag and its valid-scepter gate.
+    Fabric currently uses the vanilla beacon activate/deactivate sounds in place
+    of upstream's Enigmatic Legacy charged sounds; the switching condition and
+    persistence are otherwise equivalent.
+10. In a disposable world, use a transport-mode scepter on a living non-player
+    target whose health is less than 2.5 times the player's health. Expected:
+    the target disappears and that scepter stores one entity. Try a second
+    capture with the occupied scepter: it must fail and the second target must
+    remain present. Try a player target or a target above the health threshold:
+    capture must fail without changing either entity or stored payload. Place
+    the stored entity with the scepter on the top face of a block: expected one
+    restored entity and an empty scepter. Confirm the stack still contains its
+    payload if release is rejected (wrong face, combat mode, cooldown, broken
+    item, or invalid stored entity type). The implementation only clears stored
+    data after `addFreshEntity` reports success; a failed spawn therefore keeps
+    the only serialized copy. Repeat after saving/reloading to verify payload
+    persistence. A live server run is needed to validate entity-specific NBT
+    restoration and spawn rejection behavior.
+11. In a disposable world, switch a usable scepter to combat mode and hold use
+    while aiming at a non-player living target with less than five times the
+    user's health. Expected: the beam acquires the target only when unobstructed;
+    its `ExtradimensionCounter` increases on the server and the target receives
+    the upstream quarter-attack-damage out-of-world hit after the stored charge
+    crosses half of `max(floor(target health * 20), 200)`. Aim at a player, a
+    target at or above the health ratio, and through an occluding block; none
+    should be affected. Check that target counter/health do not change from a
+    client-only action. Releasing early should consume `elapsed / 8` durability
+    and apply the partial-use cooldown; holding to completion should consume
+    `100 / 8` durability and apply the overheat cooldown. A runtime server/client
+    test is still required to verify beam tracking and damage-source behavior.
+    These targeting, charge, damage, and use-cost rules are evidenced by the
+     upstream `ExtradimensionalScepter.onUseTick`, `releaseUsing`,
+     `finishUsingItem`, and `getUseDuration` implementations. The upstream also
+     decays charge and converts overcharged targets into temporary captured-item
+     entities in its server living-tick handler; that handler is not implemented
+     by this REV-025 combat-path change and remains an explicit parity limitation.
+12. Equip the Illusion Lantern as a non-creative, non-spectator player in a
+    disposable world. Its soul flame balls should continue spawning every 60
+    ticks (up to five), and its brightness curse should still deal damage every
+    20 ticks in bright conditions. It must not remove flowers, plants, fluids,
+    block entities, or any other blocks. The upstream lantern's nearby-block
+    destruction is intentionally disabled in this Fabric port: Fabric 1.20.1
+    exposes no generic claim/protection authorization API, and its normal player
+    break callbacks are not reliably invoked by direct `Level.destroyBlock`
+    calls. Therefore claims cannot be safely honored for this effect. This
+    safety difference is intentional until a specific protection integration
+    can authorize each affected position. The 11×11×11 scan has also been
+    removed, avoiding its 1,331-position-per-second cost. Creative and spectator
+     players remain exempt from curse damage. For projectile behavior, spawn a
+     hostile mob that is actively targeting the wearer: balls should orbit first,
+     then launch toward that mob and disappear on entity impact. A mob not
+     targeting the wearer should not draw a ball away from orbit. Confirm the
+     ball never hits its owner, and test owner death or moving more than 10 blocks
+     away while balls are orbiting; those balls should be removed. Projectile
+     creation, target selection, collision damage, and removal are server-only;
+     clients receive tracked entity state and particles, so no duplicate client
+     projectiles should appear. This live test is still required to validate
+     entity tracking and impact behavior. The original Forge projectile also
+     increased its damage using per-target `IllusionSoulLevel` persistent data.
+     The port now stores the equivalent per-target level as the persistent
+     Fabric entity attachment `enigmaticaddons:illusion_soul_level` on the
+     struck `LivingEntity`; damage is `min(2 + level, 0.75 * owner max health)`.
+     The level increments only after an accepted `hurt` call, is clamped at
+     `Integer.MAX_VALUE`, and the port does not reset `invulnerableTime`, so the
+     upstream invulnerability bypass is intentionally omitted. The owner is
+     still excluded. Runtime save/load and damage progression still require a
+     live server test.
+13. In a disposable world, let a soul flame ball fire at a mob actively
+    targeting its owner, then unload and reload the ball's chunk while the
+    target and owner remain alive. Expected: the ball resumes its fired state
+    and continues toward its saved target instead of returning to orbit or
+    selecting a new target. Repeat with the saved target dead or unavailable:
+    the ball should discard safely. Unload/reload with the owner gone or dead:
+    the ball should also discard. Legacy saves without a `Fired` tag should
+    retain compatibility: a saved `Target` means fired, while no `Target` means
+    orbiting. Runtime entity unload/reload behavior still requires a live test.
+     Illusion Lantern damage sharing remains intentionally disabled: the current
+     hurt hook cannot safely reduce the wearer's hit at the same verified stage
+     as a recipient hit, so no collateral-sharing test is applicable.
+14. On a disposable server, test an attacker wearing the Night Scroll while
+     cursed and an attacker wearing the Scorched Charm against a burning target.
+     Record target health before/after each accepted hit and compare the attacker's
+     healing with the target's actual health loss (Night Scroll: 8% times scroll
+     strength; Scorched Charm: 20%). Repeat with armor so incoming damage differs
+     from health lost; lifesteal must use health lost, not the original hurt
+     argument. A rejected/invulnerable hit must not heal or apply the poison
+     after-effect. Hits fully absorbed without health loss should not cause
+     health-loss-scaled effects. This test is grounded in upstream
+     `AddonEventHandler` lines 906-923, where these lifesteal effects scale from
+     `LivingDamageEvent.getAmount()`. The port currently passes the `hurt`
+     argument after a successful return, not a measured health delta, so the
+     expected applied-damage parity is unresolved. A live server run is required:
+     compile success does not establish armor, absorption, or cancellation behavior.
+
+15. While wearing the Chaos Elytra, crouch-fly near a mob or ally. Expected:
+    sprint-boost and durability loss continue, but no periodic area damage is
+    dealt to nearby living entities. Upstream's guarded descent/fall impact
+    damage remains unimplemented in this port; no live runtime test has been
+    performed for that impact path.
+
+Static/resource checks and the compile gate are run with:
+
+```powershell
+python tools/test_port_resources.py
+./gradlew.bat compileJava -PprominenceModsDir=G:/projects/prominence-ii-local/mods --console=plain
+```
+
+## Dedicated-server startup (REV-022)
+
+**Observed run (2026-12-25, current build): PASS for startup only.** Ran
+`./gradlew.bat build -PprominenceModsDir=G:/projects/prominence-ii-local/mods
+--console=plain`; Gradle reported `BUILD SUCCESSFUL`. The resulting
+`build/libs/enigmatic-addons-fabric-0.1.0-alpha.1.jar` was 212,787 bytes,
+SHA-256
+`6ea5f2f996726e6744fc888d5f953351f951432364ee4ef08ba93f3bcf6f3fc4`.
+The JAR contains the current `ExtradimensionalScepter`, `IllusionLantern`,
+`AddonClient`, and `EnigmaticAddons` classes and 27 add-on recipe JSON files.
+
+A fresh disposable copy was made at
+`C:\Users\Victor\AppData\Local\Temp\opencode\REV-022-current-build-smoke-20261225-2005`,
+using the prior local server copy's already-present server/dependency files and
+mods. Its prior generated `world` and `logs` were omitted; it generated a fresh
+world. The current-build JAR was placed in its `mods` directory. The copied
+EULA file was unchanged (`eula=true`; SHA-256
+`8eb2c6da05fb54021307dcb9995d93bed445a9de914be177b316dc340282e455`); no EULA
+setting was changed or accepted as part of this test. The original
+`G:/projects/enigmatic-ports-smoke` server directory was not run or modified.
+
+Recorded environment:
+
+- Minecraft server: 1.20.1
+- Fabric Loader: 0.19.5 (from the local server's installed loader artifact)
+- Fabric API: 0.92.13+1.20.1
+- Trinkets: 3.7.2
+- Enigmatic Legacy: `enigmaticlegacy-1.20.1-fabric-1.0.0.jar`
+- Java executable: `C:\Program Files\Common Files\Oracle\Java\javapath\java.exe`,
+  reported version 21.0.10
+
+The server reached `Done (1.394s)!` at 20:00:43 and then shut down cleanly
+through the server console `stop` command. No new Java process remained after
+the run; the one observed Java process predated this test. The captured log is
+`C:\Users\Victor\AppData\Local\Temp\opencode\REV-022-current-build-smoke-20261225-2005\smoke.log`.
+Nothing was downloaded or installed.
+
+This verifies that this build's common/server startup path did not fail while
+loading the configured mod set, including its client entrypoint declaration.
+It is not proof that every runtime path is safe: it did not join a client,
+exercise gameplay, or establish that all client-only references are unreachable
+under every code path. In particular, common item sources including `VoidTome`,
+`SurvivorScroll`, `SanguinaryHandbook`, `BlessAmplifier`, `BlessStone`, and
+`FalseJustice` import `net.minecraft.client.gui.screens.Screen`; this startup
+does not rule out a later server-side linkage failure involving those classes.
+The log had no recipe parsing errors, but did include these errors/warnings,
+none of which prevented readiness:
+
+- Add-on entity registrations logged `No data fixer registered` errors for
+  `ichor_sprite`, `cobweb_ball`, `dragon_breath_arrow`, and `soul_flame_ball`.
+- `No key layers in MapLike[{}]` was logged; see the follow-up below for its
+  config and codec context.
+- Mixin target class warnings reported missing optional/unavailable targets,
+  including three Minecraft classes plus optional Quark and DarkUtils classes.
+- Resource loading warned that
+  `enigmaticlegacy:special_loot_modifier` has no registered
+  `porting_lib:global_loot_modifier_serializers` key.
+
+Repeat the test after relevant
+initializer/dependency changes, using a disposable server and fresh world; do
+not point a smoke run at a valuable existing world.
+
+### Recipe-count and key-layers follow-up
+
+A follow-up isolated run at
+`C:\Users\Victor\AppData\Local\Temp\opencode\REV-022-recipe-diagnostic-20261225-2025`
+reached `Done (1.418s)!`, then accepted only the read-only console command
+`datapack list enabled` before a clean stop. It reported both `[vanilla
+(built-in)]` and `[fabric (Fabric mod)]` enabled. Its log again contained
+`Loaded 9 recipes` and `No key layers in MapLike[{}]`.
+
+The `Loaded 9 recipes` line is emitted by Minecraft's global
+`net.minecraft.world.item.crafting.RecipeManager` (identified from the local
+1.20.1 server bytecode and mappings). In the logging method, the value is the
+size of a map keyed by `RecipeType`, not the size of the map keyed by recipe
+ID. Thus `9` is the number of distinct recipe types represented in successfully
+parsed resources, **not** the number of global recipe entries. It must not be
+used as a recipe-total or as evidence that vanilla recipes were omitted.
+
+The current add-on JAR contains 27 recipe JSON files under
+`data/enigmaticaddons/recipes/`; the server JAR contains 1,174 vanilla recipe
+JSON files, and the read-only datapack query confirmed the vanilla built-in
+pack enabled. Neither startup log contains `Parsing error loading recipe`,
+`Invalid or unsupported recipe type`, or `Duplicate recipe ignored`. This is
+consistent with recipes being parsed, but startup does not report the loaded
+recipe IDs, so this smoke test did not independently verify each add-on recipe
+ID or count all loaded entries.
+
+For the other message, the server config in both isolated runs was
+`level-type=minecraft:flat` with `generator-settings={}`. Local 1.20.1
+bytecode confirms `FlatLevelGeneratorSettings` has a required `layers` codec
+field; the generic DataFixerUpper `No key <field> in MapLike[...]` error and
+the empty configured map make this a strong attribution to flat-world
+settings. No stack trace or logger name was emitted, so the exact call site
+was not runtime-traced; it should not be presented as an add-on error.
