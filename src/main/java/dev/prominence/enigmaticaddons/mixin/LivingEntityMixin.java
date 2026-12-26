@@ -1,6 +1,7 @@
 package dev.prominence.enigmaticaddons.mixin;
 
 import dev.prominence.enigmaticaddons.AddonGameplay;
+import dev.prominence.enigmaticaddons.ChaosElytra;
 import dev.prominence.enigmaticaddons.ExtradimensionalScepter;
 import dev.prominence.enigmaticaddons.FrostEnchantment;
 import dev.prominence.enigmaticaddons.AddonItemHooks;
@@ -82,6 +83,15 @@ public abstract class LivingEntityMixin {
             distance -= 1.2F;
         }
         return Math.max(0.0F, distance);
+    }
+
+    @Inject(method = "causeFallDamage", at = @At("HEAD"), cancellable = true)
+    private void addons$chaosElytraFall(float distance, float damageMultiplier, DamageSource source,
+                                         CallbackInfoReturnable<Boolean> result) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (self instanceof Player player && ChaosElytra.handleFallDamage(player)) {
+            result.setReturnValue(false);
+        }
     }
 
     @Inject(method = "hurt", at = @At("HEAD"))

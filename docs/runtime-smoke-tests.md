@@ -189,23 +189,22 @@ existing Cosmic Potion cooldown after its test.
      require live-server verification.
 
 15. As the Worthy One, while wearing a usable Chaos Elytra, crouch-fly near a
-    mob or ally. Expected: sprint-boost and durability loss continue, but no
-    periodic area damage is dealt to nearby living entities. A non-Worthy player
-    or broken Chaos Elytra must not provide this boost even if another elytra
-    allows flight. The upstream guarded impact is deliberately not ported yet:
-    its server path also requires `TransientPlayerData.isElytraBoosting()` at a
-    fall event. The port
-    has no boost-state packet or server-readable transient flag (`AddonClient`
-    only registers renderers), and cannot derive that state safely from
-    crouching, gliding, or velocity. It also has no equivalent server fall-event
-    interception wired for this item. Although the local `abyss` damage type
-    exists, exact impact parity additionally requires upstream's configured
-    descending-power exponent/cooldown values (defaults 1.6/500, bounds 1–10
-    and 200–2400), boost-dependent range and power, and the matching achievement
-    kill bookkeeping; none is configured or wired locally. Therefore no fall
-    damage is canceled and no impact attack runs, including on ordinary falls.
-    Do not claim runtime parity until those inputs and the server event path are
-    implemented and verified. No live runtime test has been performed for impact.
+    mob or ally. The existing sprint-boost and durability loss should continue.
+    While fall-flying, hold jump to activate the Elytra boost: the client sends
+    the dependency's `PacketUpdateElytraBoosting`, the server reads
+    `TransientPlayerData.isElytraBoosting()`, applies the boost, and consumes one
+    durability every six flight ticks. Releasing jump, stopping flight, or
+    removing/breaking the trinket must clear or stop the boost. A boost-active
+    fall cancels ordinary fall damage, but its impact only runs when the player
+    is Worthy, the Elytra remains usable, `flyingTick > 36`, the view-vector
+    y-component is below -0.95, the 500-tick cooldown is ready, and the
+    surrounding space check passes. The impact uses range `3.5 + saved movement
+    length`, damage `attack damage * 1.6^abs(saved vertical speed)`, and knocks
+    nearby living entities away. Falls without the server-validated boost do not
+    cancel fall damage or trigger an impact. The upstream advancement-specific
+    kill-count trigger is not represented in this Fabric port. A live client
+    plus dedicated-server test is still required to verify boost synchronization,
+    fall cancellation, impact, cooldown, and entity tracking.
 
 15a. Equip the Chaos Elytra in its Trinkets slot (chest/back) with the vanilla
      chest armor slot empty and no vanilla elytra anywhere on the player.
