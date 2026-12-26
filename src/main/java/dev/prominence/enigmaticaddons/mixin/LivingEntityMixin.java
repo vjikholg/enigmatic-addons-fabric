@@ -54,9 +54,14 @@ public abstract class LivingEntityMixin {
         return amount * (1 + Math.min(0.9F, curses * 0.04F));
     }
 
+    @Inject(method = "hurt", at = @At("HEAD"))
+    private void addons$beforeDamage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> result) {
+        AddonItemHooks.beforeDamage((LivingEntity) (Object) this);
+    }
+
     @Inject(method = "hurt", at = @At("RETURN"))
     private void addons$afterDamage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> result) {
-        if (result.getReturnValue()) AddonItemHooks.afterDamage((LivingEntity) (Object) this, source, amount);
+        AddonItemHooks.afterDamage((LivingEntity) (Object) this, source, result.getReturnValue());
     }
 
     @Inject(method = "die", at = @At("HEAD"), cancellable = true)

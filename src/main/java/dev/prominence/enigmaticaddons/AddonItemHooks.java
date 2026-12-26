@@ -7,8 +7,19 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 public final class AddonItemHooks {
+    private static final ThreadLocal<Deque<Float>> HURT_START_HEALTH =
+            ThreadLocal.withInitial(ArrayDeque::new);
+
     private AddonItemHooks() {}
+
+    public static void beforeDamage(LivingEntity victim) {
+        if (victim.level().isClientSide) return;
+        HURT_START_HEALTH.get().push(victim.getHealth());
+    }
 
     public static float modifyDamage(LivingEntity victim, DamageSource source, float amount) {
         if (!source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_ARMOR)) {
@@ -53,12 +64,20 @@ public final class AddonItemHooks {
         return amount;
     }
 
-    public static void afterDamage(LivingEntity victim, DamageSource source, float amount) {
+    public static void afterDamage(LivingEntity victim, DamageSource source, boolean accepted) {
+        if (victim.level().isClientSide) return;
+        Deque<Float> healthStack = HURT_START_HEALTH.get();
+        float amount = 0.0F;
+        if (!healthStack.isEmpty()) {
+            amount = Math.max(0.0F, healthStack.pop() - victim.getHealth());
+            if (healthStack.isEmpty()) HURT_START_HEALTH.remove();
+        }
+        if (!accepted || amount <= 0.0F) return;
         // Illusion Lantern damage sharing is intentionally disabled until the hurt pipeline
         // can expose a verified mitigated damage amount and reduce the wearer's damage at the
         // same stage. Sharing from this post-return hook causes collateral damage without
         // reducing incoming damage, and nested hurt calls can trigger unrelated damage hooks.
-        if (!victim.level().isClientSide && amount > 0 && source.getEntity() instanceof net.minecraft.world.entity.player.Player player
+        if (source.getEntity() instanceof net.minecraft.world.entity.player.Player player
                 && SuperpositionHandler.isTheCursedOne(player) && SuperpositionHandler.hasCurio(player, EnigmaticAddons.NIGHT_SCROLL)) {
             player.heal(amount * 0.08F * NightScroll.strength(player));
         }
