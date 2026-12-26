@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "enigmaticaddons:bless_ring",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:broken_ring",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:quartz_ring",
+      "required": false
+    }
+  ]
+}

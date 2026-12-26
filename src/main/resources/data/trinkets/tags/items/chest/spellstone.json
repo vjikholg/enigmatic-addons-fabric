@@ -2,23 +2,15 @@
   "replace": false,
   "values": [
     {
-      "id": "enigmaticaddons:etherium_core",
-      "required": false
-    },
-    {
-      "id": "enigmaticaddons:forgotten_ice",
-      "required": false
-    },
-    {
-      "id": "enigmaticaddons:lost_engine",
-      "required": false
-    },
-    {
-      "id": "enigmaticaddons:revival_leaf",
+      "id": "enigmaticaddons:earth_promise",
       "required": false
     },
     {
       "id": "enigmaticaddons:illusion_lantern",
+      "required": false
+    },
+    {
+      "id": "enigmaticaddons:lost_engine",
       "required": false
     }
   ]

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ILI",
+    "QXQ",
+    "IPI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "L": {
+      "item": "enigmaticaddons:ichor_droplet"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "X": {
+      "item": "enigmaticlegacy:enchantment_transposer"
+    },
+    "P": {
+      "item": "enigmaticaddons:sacred_crystal"
+    }
+  },
+  "result": {
+    "item": "enigmaticaddons:bless_amplifier"
+  }
+}

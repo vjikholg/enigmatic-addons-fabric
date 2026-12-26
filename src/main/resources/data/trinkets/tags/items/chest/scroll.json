@@ -21,10 +21,6 @@
     {
       "id": "enigmaticaddons:thunder_scroll",
       "required": false
-    },
-    {
-      "id": "enigmaticaddons:violence_scroll",
-      "required": false
     }
   ]
 }

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ene",
+    "aXa",
+    "epe"
+  ],
+  "key": {
+    "X": {
+      "item": "enigmaticlegacy:the_acknowledgment"
+    },
+    "n": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "p": {
+      "item": "enigmaticaddons:pure_heart"
+    },
+    "e": {
+      "item": "enigmaticaddons:sacred_crystal"
+    },
+    "a": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "item": "enigmaticaddons:the_bless"
+  }
+}

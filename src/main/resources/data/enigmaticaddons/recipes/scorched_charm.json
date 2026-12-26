@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "a a",
+    "sXs",
+    "qbq"
+  ],
+  "key": {
+    "X": {
+      "item": "enigmaticlegacy:blazing_core"
+    },
+    "s": {
+      "item": "enigmaticaddons:sacred_crystal"
+    },
+    "q": {
+      "item": "minecraft:basalt"
+    },
+    "b": {
+      "item": "enigmaticaddons:pure_heart"
+    },
+    "a": {
+      "item": "minecraft:netherite_scrap"
+    }
+  },
+  "result": {
+    "item": "enigmaticaddons:scorched_charm"
+  }
+}
