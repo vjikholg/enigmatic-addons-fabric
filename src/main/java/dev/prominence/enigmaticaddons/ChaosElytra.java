@@ -24,7 +24,8 @@ public final class ChaosElytra extends ItemBaseCurio {
     }
 
     private static boolean useCustomElytra(LivingEntity entity, boolean tickElytra) {
-        if (!(entity instanceof Player player)) {
+        if (!(entity instanceof Player player)
+                || !SuperpositionHandler.isTheWorthyOne(player)) {
             return false;
         }
 
@@ -49,6 +50,10 @@ public final class ChaosElytra extends ItemBaseCurio {
     @Override
     public void tick(ItemStack stack, SlotReference slot, LivingEntity entity) {
         if (!(entity instanceof Player player) || player.level().isClientSide) {
+            return;
+        }
+
+        if (!SuperpositionHandler.isTheWorthyOne(player) || !ElytraItem.isFlyEnabled(stack)) {
             return;
         }
 

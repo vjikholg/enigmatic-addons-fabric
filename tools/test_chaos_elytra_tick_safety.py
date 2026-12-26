@@ -43,6 +43,41 @@ class ChaosElytraTickSafetyTest(unittest.TestCase):
         self.assertIn("if (!(entity instanceof Player player) || player.level().isClientSide) {", tick)
         self.assertIn("return;", tick)
 
+    def test_tick_durability_only_runs_past_server_guard_and_crouch_flight_gate(self):
+        tick = tick_body()
+        server_guard = tick.find(
+            "if (!(entity instanceof Player player) || player.level().isClientSide) {"
+        )
+        flight_gate = tick.find(
+            "if (player.isFallFlying() && player.isCrouching() && player.tickCount % 20 == 0) {"
+        )
+        durability = tick.find("stack.hurtAndBreak(")
+        self.assertNotEqual(server_guard, -1)
+        self.assertNotEqual(flight_gate, -1)
+        self.assertNotEqual(durability, -1)
+        self.assertLess(server_guard, flight_gate)
+        self.assertLess(flight_gate, durability)
+
+    def test_tick_rejects_non_worthy_and_broken_stacks_before_boost_or_durability(self):
+        tick = tick_body()
+        eligibility_gate = tick.find(
+            "if (!SuperpositionHandler.isTheWorthyOne(player) || !ElytraItem.isFlyEnabled(stack)) {"
+        )
+        flight_gate = tick.find(
+            "if (player.isFallFlying() && player.isCrouching() && player.tickCount % 20 == 0) {"
+        )
+        push = tick.find("player.push(")
+        durability = tick.find("stack.hurtAndBreak(")
+        self.assertNotEqual(eligibility_gate, -1)
+        self.assertNotEqual(flight_gate, -1)
+        self.assertNotEqual(push, -1)
+        self.assertNotEqual(durability, -1)
+        self.assertLess(eligibility_gate, flight_gate)
+        self.assertLess(eligibility_gate, push)
+        self.assertLess(eligibility_gate, durability)
+        rejection = tick[eligibility_gate:flight_gate]
+        self.assertIn("return;", rejection)
+
     def test_crouch_flight_boost_and_durability_are_retained(self):
         tick = tick_body()
         self.assertIn(
