@@ -56,6 +56,18 @@ public abstract class LivingEntityMixin {
         return amount * (1 + Math.min(0.9F, curses * 0.04F));
     }
 
+    @ModifyVariable(
+            method = "actuallyHurt",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/entity/CombatTracker;recordDamage(Lnet/minecraft/world/damagesource/DamageSource;F)V"
+            ),
+            ordinal = 0
+    )
+    private float addons$shareIllusionLanternDamage(float amount, DamageSource source, float originalAmount) {
+        return AddonItemHooks.shareIllusionLanternDamage((LivingEntity) (Object) this, source, amount);
+    }
+
     @Inject(method = "hurt", at = @At("HEAD"))
     private void addons$beforeDamage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> result) {
         AddonItemHooks.beforeDamage((LivingEntity) (Object) this);

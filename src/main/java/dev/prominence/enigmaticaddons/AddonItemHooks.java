@@ -5,7 +5,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.DamageTypeTags;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -13,6 +16,7 @@ import java.util.Deque;
 public final class AddonItemHooks {
     private static final ThreadLocal<Deque<Float>> HURT_START_HEALTH =
             ThreadLocal.withInitial(ArrayDeque::new);
+    private static final ThreadLocal<Boolean> SHARING_DAMAGE = new ThreadLocal<>();
 
     private AddonItemHooks() {}
 
@@ -64,6 +68,44 @@ public final class AddonItemHooks {
         return amount;
     }
 
+    public static float shareIllusionLanternDamage(LivingEntity victim, DamageSource source, float amount) {
+        if (victim.level().isClientSide || Boolean.TRUE.equals(SHARING_DAMAGE.get()) || amount <= 0.0F
+                || !(victim instanceof Player wearer)
+                || !SuperpositionHandler.hasCurio(wearer, EnigmaticAddons.ILLUSION_LANTERN)
+                || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+                || source.is(DamageTypeTags.BYPASSES_RESISTANCE)
+                || source.is(DamageTypeTags.BYPASSES_ARMOR)
+                || source.is(DamageTypeTags.BYPASSES_ENCHANTMENTS)
+                || source.is(DamageTypeTags.BYPASSES_EFFECTS)) {
+            return amount;
+        }
+
+        var recipients = victim.level().getEntitiesOfClass(LivingEntity.class, wearer.getBoundingBox().inflate(8.0),
+                entity -> entity.isAlive()
+                        && !(entity instanceof OwnableEntity ownable && ownable.getOwner() == wearer)
+                        && entity != source.getEntity()
+                        && entity != wearer
+                        && !wearer.isAlliedTo(entity)
+                        && !SuperpositionHandler.hasCurio(entity, EnigmaticAddons.ILLUSION_LANTERN));
+        int count = recipients.size();
+        if (count == 0) return amount;
+
+        float baseDamage = amount / ((count + 1.0F) * (count + 1.0F));
+        SHARING_DAMAGE.set(true);
+        try {
+            var magicType = wearer.level().registryAccess()
+                    .registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getHolderOrThrow(DamageTypes.MAGIC);
+            DamageSource sharedSource = new DamageSource(magicType, wearer);
+            for (LivingEntity recipient : recipients) {
+                recipient.hurt(sharedSource, baseDamage * count);
+            }
+        } finally {
+            SHARING_DAMAGE.remove();
+        }
+        return baseDamage * (2 * count + 1);
+    }
+
     public static void afterDamage(LivingEntity victim, DamageSource source, boolean accepted) {
         if (victim.level().isClientSide) return;
         Deque<Float> healthStack = HURT_START_HEALTH.get();
@@ -73,10 +115,6 @@ public final class AddonItemHooks {
             if (healthStack.isEmpty()) HURT_START_HEALTH.remove();
         }
         if (!accepted || amount <= 0.0F) return;
-        // Illusion Lantern damage sharing is intentionally disabled until the hurt pipeline
-        // can expose a verified mitigated damage amount and reduce the wearer's damage at the
-        // same stage. Sharing from this post-return hook causes collateral damage without
-        // reducing incoming damage, and nested hurt calls can trigger unrelated damage hooks.
         if (source.getEntity() instanceof net.minecraft.world.entity.player.Player player
                 && SuperpositionHandler.isTheCursedOne(player) && SuperpositionHandler.hasCurio(player, EnigmaticAddons.NIGHT_SCROLL)) {
             player.heal(amount * 0.08F * NightScroll.strength(player));

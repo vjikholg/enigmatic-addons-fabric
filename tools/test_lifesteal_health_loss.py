@@ -64,9 +64,41 @@ class LifestealHealthLossTest(unittest.TestCase):
         self.assertIn("ThunderScroll.STRIKE_CHANCE", after)
         self.assertNotIn("victim.getHealth() *", after)
 
-    def test_illusion_lantern_sharing_remains_disabled(self):
-        after = HOOKS[HOOKS.index("public static void afterDamage("):]
-        self.assertIn("Illusion Lantern damage sharing is intentionally disabled", after)
+    def test_illusion_lantern_sharing_uses_verified_stage_and_upstream_rules(self):
+        self.assertIn("shareIllusionLanternDamage", HOOKS)
+        self.assertIn("baseDamage * (2 * count + 1)", HOOKS)
+        self.assertIn("recipient.hurt(sharedSource, baseDamage * count)", HOOKS)
+        self.assertIn("new DamageSource(magicType, wearer)", HOOKS)
+        self.assertIn("SHARING_DAMAGE.get()", HOOKS)
+        for tag in (
+            "BYPASSES_INVULNERABILITY",
+            "BYPASSES_RESISTANCE",
+            "BYPASSES_ARMOR",
+            "BYPASSES_ENCHANTMENTS",
+            "BYPASSES_EFFECTS",
+        ):
+            self.assertIn(f"DamageTypeTags.{tag}", HOOKS)
+        self.assertIn("entity instanceof OwnableEntity", HOOKS)
+        self.assertIn("wearer.isAlliedTo(entity)", HOOKS)
+        self.assertIn("EnigmaticAddons.ILLUSION_LANTERN", HOOKS)
+        self.assertIn('method = "actuallyHurt"', MIXIN)
+        self.assertIn("CombatTracker;recordDamage", MIXIN)
+        docs = (
+            ROOT / "docs/runtime-smoke-tests.md"
+        ).read_text(encoding="utf-8")
+        section = docs[docs.index("13. In a disposable world"):docs.index("14. On a disposable server")]
+        self.assertIn("IllusionLantern.onDamage", section)
+        self.assertIn("A*N/(N+1)^2", section)
+        self.assertIn("bypassing invulnerability", section)
+        self.assertIn("enchantments, or effects", section)
+        self.assertIn("before both combat recording and health subtraction", section)
+        lifesteal_section = docs[
+            docs.index("14. On a disposable server"):docs.index("15. While wearing the Chaos Elytra")
+        ]
+        self.assertNotIn("Illusion Lantern sharing remains disabled", lifesteal_section)
+        self.assertIn("Illusion Lantern sharing uses the", lifesteal_section)
+        self.assertIn("`LivingEntity.actuallyHurt` integration described in test 13", lifesteal_section)
+        self.assertIn("require live-server verification", lifesteal_section)
 
 
 if __name__ == "__main__":
