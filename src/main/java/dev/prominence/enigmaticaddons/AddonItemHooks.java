@@ -20,6 +20,20 @@ public final class AddonItemHooks {
 
     private AddonItemHooks() {}
 
+    public static DamageSource retagFalseJustice(LivingEntity victim, DamageSource source) {
+        boolean cursedAttacker = source.getEntity() instanceof Player attacker
+                && SuperpositionHandler.isTheCursedOne(attacker)
+                && SuperpositionHandler.hasItem(attacker, EnigmaticAddons.FALSE_JUSTICE);
+        boolean cursedVictim = victim instanceof Player player
+                && SuperpositionHandler.isTheCursedOne(player)
+                && SuperpositionHandler.hasItem(player, EnigmaticAddons.FALSE_JUSTICE);
+        if (!cursedAttacker && !cursedVictim) return source;
+        var holder = victim.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(net.minecraft.resources.ResourceKey.create(Registries.DAMAGE_TYPE,
+                        new net.minecraft.resources.ResourceLocation("enigmaticaddons", "false_justice")));
+        return new DamageSource(holder, source.getDirectEntity(), source.getEntity());
+    }
+
     public static void beforeDamage(LivingEntity victim) {
         if (victim.level().isClientSide) return;
         HURT_START_HEALTH.get().push(victim.getHealth());
@@ -60,6 +74,40 @@ public final class AddonItemHooks {
         }
         if (SuperpositionHandler.hasCurio(victim, EnigmaticAddons.THUNDER_SCROLL)
                 && source.is(DamageTypes.LIGHTNING_BOLT)) return 0.0F;
+        if (SuperpositionHandler.hasCurio(victim, EnigmaticAddons.LOST_ENGINE)) {
+            if (source.is(DamageTypes.FALL) || source.is(DamageTypes.EXPLOSION)
+                    || source.is(DamageTypes.PLAYER_EXPLOSION) || source.is(DamageTypes.CACTUS)
+                    || source.is(DamageTypes.SWEET_BERRY_BUSH)) return 0.0F;
+            if (source.is(DamageTypes.MAGIC) || source.is(DamageTypes.WITHER)
+                    || source.is(DamageTypes.DRAGON_BREATH)) amount *= 2.5F;
+            if (source.is(DamageTypes.LIGHTNING_BOLT)) amount *= 2.0F;
+        }
+        if (source.getEntity() instanceof OwnableEntity ownable
+                && ownable.getOwner() instanceof Player owner
+                && SuperpositionHandler.hasCurio(owner, EnigmaticAddons.SANGUINARY_HANDBOOK)) {
+            amount *= (float) (1.0D + SanguinaryHandbook.DAMAGE_MULTIPLIER);
+        }
+        if (source.getEntity() instanceof net.minecraft.world.entity.player.Player attacker
+                && SuperpositionHandler.hasCurio(attacker, EnigmaticAddons.HELL_BLADE_CHARM)) {
+            boolean nemesis = source.is(DamageTypes.MAGIC) || source.is(DamageTypes.INDIRECT_MAGIC)
+                    || source.is(DamageTypes.WITHER) || source.is(DamageTypes.DRAGON_BREATH);
+            amount *= nemesis ? 2.0F : 1.5F;
+        }
+        if (SuperpositionHandler.hasCurio(victim, EnigmaticAddons.HELL_BLADE_CHARM)) amount *= 0.9F;
+        if (victim instanceof Player earthWearer
+                && SuperpositionHandler.hasCurio(earthWearer, EnigmaticAddons.EARTH_PROMISE)
+                && !earthWearer.getCooldowns().isOnCooldown(EnigmaticAddons.EARTH_PROMISE)) {
+            float damage = amount;
+            if (SuperpositionHandler.isTheCursedOne(earthWearer)) damage *= 0.75F;
+            if (earthWearer.isAlive() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+                    && damage >= earthWearer.getHealth() * 0.8F) {
+                earthWearer.getCooldowns().addCooldown(EnigmaticAddons.EARTH_PROMISE, EarthPromise.COOLDOWN);
+                earthWearer.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                        AddonGameplay.PURE_RESISTANCE, 100, 4));
+                return 0.0F;
+            }
+            amount = damage;
+        }
         if (SuperpositionHandler.hasCurio(victim, EnigmaticAddons.QUARTZ_RING)
                 && (source.is(DamageTypes.MAGIC) || source.is(DamageTypes.INDIRECT_MAGIC)
                 || source.is(DamageTypes.WITHER) || source.is(DamageTypes.DRAGON_BREATH))) {
@@ -127,6 +175,15 @@ public final class AddonItemHooks {
                 && source.getEntity() instanceof LivingEntity attacker
                 && SuperpositionHandler.hasCurio(attacker, EnigmaticAddons.SCORCHED_CHARM)) {
             attacker.heal(amount * 0.2F);
+        }
+        if (!victim.level().isClientSide && amount > 0
+                && source.getEntity() instanceof Player blade
+                && SuperpositionHandler.hasCurio(blade, EnigmaticAddons.HELL_BLADE_CHARM)) {
+            float threshold = SuperpositionHandler.isTheCursedOne(blade) ? 0.5F : 0.75F;
+            if (victim.getHealth() <= amount * threshold && !victim.getType().toString().contains("dummy")) {
+                float victimHealth = victim.getHealth();
+                blade.heal(victimHealth * 0.8F);
+            }
         }
         if (!victim.level().isClientSide && amount > 0
                 && victim instanceof Player wearer

@@ -21,6 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 
 
@@ -47,6 +48,16 @@ public final class RevivalLeaf extends ItemSpellstoneCurio {
         entity.removeEffect(MobEffects.HUNGER);
         entity.removeEffect(MobEffects.WITHER);
         entity.removeEffect(MobEffects.POISON);
+        if (entity instanceof Player player) {
+            if (player.getAbilities().flying && !player.isCreative() && !player.isSpectator()) {
+                player.addDeltaMovement(new Vec3(0, -0.012F, 0));
+            }
+            for (LivingEntity poisoned : player.level().getEntitiesOfClass(LivingEntity.class,
+                    player.getBoundingBox().inflate(5.0), living -> living.isAlive() && living.hasEffect(MobEffects.POISON))) {
+                // Upstream marker: getPersistentData().putBoolean("RevivingPoisoned", true);
+                entity.addTag("RevivingPoisoned");
+            }
+        }
         if (entity.tickCount % 40 == 0 && entity.getHealth() < entity.getMaxHealth()) {
             entity.heal(Math.max(0.5F, entity.getMaxHealth() / 100.0F));
         }

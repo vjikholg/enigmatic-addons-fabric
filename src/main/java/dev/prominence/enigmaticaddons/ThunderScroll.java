@@ -1,5 +1,6 @@
 package dev.prominence.enigmaticaddons;
 
+import com.aizistral.enigmaticlegacy.api.items.ICursed;
 import com.aizistral.enigmaticlegacy.handlers.SuperpositionHandler;
 import com.aizistral.enigmaticlegacy.items.generic.ItemBaseCurio;
 import dev.emi.trinkets.api.SlotReference;
@@ -18,13 +19,30 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.UUID;
 
-public final class ThunderScroll extends ItemBaseCurio implements IBlessed {
+public final class ThunderScroll extends ItemBaseCurio implements ICursed, IBlessed {
     private static final UUID SPEED_ID = UUID.fromString("6f27c266-9dcd-22dc-e491-4af7b6a8ccf9");
     private static final UUID STRENGTH_ID = UUID.fromString("6f27c266-9dcd-22dc-e491-4af7b6a8ccf8");
     public static final float STRIKE_CHANCE = 0.2F;
 
     public ThunderScroll() {
         super(getDefaultProperties().rarity(Rarity.EPIC));
+    }
+
+    @Override
+    public boolean canEquip(ItemStack stack, SlotReference slot, LivingEntity entity) {
+        return entity instanceof Player player && SuperAddonHandler.isOKOne(player)
+                && super.canEquip(stack, slot, entity);
+    }
+
+    public static float modify(LivingEntity target, float damage) {
+        if (target.getAttributes().hasAttribute(Attributes.ARMOR)) {
+            double value = target.getAttribute(Attributes.ARMOR).getValue();
+            if (value > 0) {
+                double factor = 1.0 - Math.min(0.0375 * value, 0.75);
+                damage = (float) (damage / Math.sqrt(factor));
+            }
+        }
+        return damage;
     }
 
     public static boolean has(Player player) {

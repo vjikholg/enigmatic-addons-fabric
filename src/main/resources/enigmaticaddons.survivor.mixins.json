@@ -6,7 +6,8 @@
   "mixins": [
     "SurvivorFoodUseMixin",
     "TotemProtectionMixin",
-    "TotemAnvilMixin"
+    "TotemAnvilMixin",
+    "MiningSpeedMixin"
   ],
   "injectors": {
     "defaultRequire": 1

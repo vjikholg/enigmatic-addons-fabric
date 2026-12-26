@@ -8,7 +8,7 @@ import net.minecraft.world.level.Level;
 
 public final class TheRepentance extends ItemBase {
     public TheRepentance() {
-        super(getDefaultProperties().rarity(Rarity.EPIC).fireResistant());
+        super(getDefaultProperties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     }
 
     @Override

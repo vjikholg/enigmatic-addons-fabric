@@ -45,6 +45,21 @@ public final class AddonGameplay {
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(server ->
                 server.getPlayerList().getPlayers().forEach(AddonPotion::tickCosmicCooldown));
+        ServerTickEvents.END_SERVER_TICK.register(server ->
+                server.getPlayerList().getPlayers().forEach(player -> {
+                    if (SuperpositionHandler.hasCurio(player, EnigmaticAddons.LOST_ENGINE)
+                            && player.tickCount % 3 == 0) {
+                        player.getCooldowns().tick();
+                    }
+                    if (SuperpositionHandler.hasCurio(player, EnigmaticAddons.SANGUINARY_HANDBOOK)
+                            && player.tickCount % 20 == 0) {
+                        player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(48.0),
+                                entity -> entity instanceof net.minecraft.world.entity.OwnableEntity ownable
+                                        && ownable.getOwner() == player)
+                                .forEach(pet -> pet.getAttributes()
+                                        .addTransientAttributeModifiers(SanguinaryHandbook.createAttributeMap(player)));
+                    }
+                }));
         ServerLivingEntityEvents.AFTER_DEATH.register((victim, source) -> {
             if (victim instanceof Monster && source.getEntity() instanceof LivingEntity attacker) {
                 var stack = SuperpositionHandler.getCurioStack(attacker, EnigmaticAddons.HUNTER_SCROLL);

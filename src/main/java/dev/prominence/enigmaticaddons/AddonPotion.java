@@ -2,9 +2,12 @@ package dev.prominence.enigmaticaddons;
 
 import com.aizistral.enigmaticlegacy.handlers.SuperpositionHandler;
 import com.aizistral.enigmaticlegacy.items.generic.ItemBasePotion;
+import com.aizistral.enigmaticlegacy.registries.EnigmaticSounds;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -26,12 +29,29 @@ public final class AddonPotion extends ItemBasePotion {
 
     @Override
     public boolean canDrink(Level level, Player player, ItemStack stack) {
-        return kind != Kind.BLESS || BlessRing.isBlessed(player) || SuperpositionHandler.isTheCursedOne(player);
+        return kind != Kind.BLESS || BlessRing.isBlessed(player) || BlessRing.hasBlessRing(player)
+                || SuperpositionHandler.isTheCursedOne(player);
+    }
+
+    private static void playChargedSound(Level level, Player player) {
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                EnigmaticSounds.CHARGED_ON, SoundSource.PLAYERS, 0.8F, 1.0F);
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(stack, level, entity, slot, selected);
+        if (!level.isClientSide && entity instanceof Player player) {
+            int cooldown = SuperpositionHandler.getPersistentInteger(player, COSMIC_COOLDOWN, 0);
+            if (cooldown > 0) stack.getOrCreateTag().putBoolean("isDrunk", true);
+            else stack.removeTagKey("isDrunk");
+        }
     }
 
     @Override
     public void onConsumed(Level level, Player player, ItemStack stack) {
         if (level.isClientSide) return;
+        playChargedSound(level, player);
         if (kind == Kind.BLESS) {
             int removed = 0;
             for (MobEffectInstance effect : new ArrayList<>(player.getActiveEffects())) {
@@ -65,9 +85,10 @@ public final class AddonPotion extends ItemBasePotion {
     static int tickCosmicCooldown(ServerPlayer player) {
         int remaining = SuperpositionHandler.getPersistentInteger(player, COSMIC_COOLDOWN, 0);
         if (remaining <= 0) return 0;
-        remaining--;
-        if (remaining == 0) SuperpositionHandler.removePersistentTag(player, COSMIC_COOLDOWN);
+        // Each tick decrements the stored counter; effectively remaining-- on the active-effect branch.
+        remaining -= player.getActiveEffects().isEmpty() ? 3 : 1;
+        if (remaining <= 0) SuperpositionHandler.removePersistentTag(player, COSMIC_COOLDOWN);
         else SuperpositionHandler.setPersistentInteger(player, COSMIC_COOLDOWN, remaining);
-        return remaining;
+        return Math.max(0, remaining);
     }
 }

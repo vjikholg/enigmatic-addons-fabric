@@ -5,6 +5,8 @@ import dev.prominence.enigmaticaddons.ExtradimensionalScepter;
 import dev.prominence.enigmaticaddons.FrostEnchantment;
 import dev.prominence.enigmaticaddons.AddonItemHooks;
 import dev.prominence.enigmaticaddons.CurseBoost;
+import dev.prominence.enigmaticaddons.EnigmaticAddons;
+import com.aizistral.enigmaticlegacy.handlers.SuperpositionHandler;
 import dev.prominence.enigmaticaddons.IchorSprite;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.particles.ParticleTypes;
@@ -38,6 +40,11 @@ public abstract class LivingEntityMixin {
         if (self.hasEffect(AddonGameplay.FROZEN_HEART)) result.setReturnValue(false);
     }
 
+    @ModifyVariable(method = "hurt", at = @At("HEAD"), index = 1, argsOnly = true)
+    private DamageSource addons$falseJusticeSource(DamageSource source) {
+        return AddonItemHooks.retagFalseJustice((LivingEntity) (Object) this, source);
+    }
+
     @ModifyVariable(method = "hurt", at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private float addons$damage(float amount, DamageSource source, float originalAmount) {
         LivingEntity self = (LivingEntity) (Object) this;
@@ -66,6 +73,15 @@ public abstract class LivingEntityMixin {
     )
     private float addons$shareIllusionLanternDamage(float amount, DamageSource source, float originalAmount) {
         return AddonItemHooks.shareIllusionLanternDamage((LivingEntity) (Object) this, source, amount);
+    }
+
+    @ModifyVariable(method = "causeFallDamage", at = @At("HEAD"), argsOnly = true, ordinal = 0)
+    private float addons$explorerFall(float distance) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (SuperpositionHandler.hasCurio(self, EnigmaticAddons.EXPLORER_SCROLL)) {
+            distance -= 1.2F;
+        }
+        return Math.max(0.0F, distance);
     }
 
     @Inject(method = "hurt", at = @At("HEAD"))

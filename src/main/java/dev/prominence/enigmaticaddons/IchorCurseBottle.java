@@ -47,6 +47,11 @@ public final class IchorCurseBottle extends ItemBasePotion implements ICursed, I
     }
 
     @Override
+    public boolean isFoil(ItemStack stack) {
+        return true;
+    }
+
+    @Override
     public void onConsumed(Level level, Player player, ItemStack stack) {
         player.eat(level, stack);
         if (BlessRing.isBlessed(player)) {
