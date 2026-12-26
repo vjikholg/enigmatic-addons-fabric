@@ -1,6 +1,10 @@
 package dev.prominence.enigmaticaddons;
 
+import com.aizistral.enigmaticlegacy.api.quack.IEntityPersistentData;
+import com.aizistral.enigmaticlegacy.entities.PermanentItemEntity;
 import com.aizistral.enigmaticlegacy.items.generic.ItemBase;
+import com.aizistral.enigmaticlegacy.registries.EnigmaticItems;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -9,10 +13,13 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.core.Direction;
@@ -21,11 +28,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Comparator;
 
 public final class ExtradimensionalScepter extends ItemBase {
     private static final String COMBAT_MODE_TAG = "CombatMode";
@@ -33,6 +45,9 @@ public final class ExtradimensionalScepter extends ItemBase {
     private static final String TYPE_TAG = "ExtradimensionalType";
     private static final String ENTITY_TAG = "ExtradimensionalEntity";
     private static final String COMBAT_COUNTER = "ExtradimensionCounter";
+    private static final String LOCK_NAME = "ExtradimensionalLockSpace";
+    private static final String LOCK_TIMER = "ExtradimensionalLockTimer";
+    private static final String LOCK_AGE = "ExtradimensionalLockAge";
 
     public ExtradimensionalScepter() {
         super(getDefaultProperties().rarity(Rarity.EPIC).stacksTo(1).durability(240).fireResistant());
@@ -152,23 +167,161 @@ public final class ExtradimensionalScepter extends ItemBase {
     }
 
     /**
-     * Mirrors upstream ExtradimensionalScepter#onTick server charge decay.
-     * Called from the LivingEntity.tick HEAD mixin injection.
-     * The overcharge branch is intentionally not ported: upstream deletes the
-     * target and creates a PermanentItemEntity carrying its serialized data,
-     * which could delete or duplicate a live entity or capture. Overcharged
-     * entities are therefore left untouched.
+     * Mirrors upstream ExtradimensionalScepter#onTick server charge decay and
+     * overcharge conversion. Replacement locks are inserted before source
+     * entities are discarded, so a rejected insertion cannot lose an entity.
      */
     public static void tickCombatCounter(LivingEntity target) {
         if (target.level().isClientSide() || !target.isAlive()) return;
         int counter = readCombatCounter(target);
         if (counter <= 0) return;
         int threshold = Math.max(Mth.floor(target.getHealth() * 20.0F), 200);
-        if (counter > threshold) return;
+        if (counter > threshold) {
+            convertOverchargedTarget(target, threshold);
+            return;
+        }
         int decrement = Math.max(1, Mth.ceil(Math.pow(threshold, 0.3)));
         int next = Math.max(0, counter - decrement);
         if (next == 0) removeCombatCounter(target);
         else writeCombatCounter(target, next);
+    }
+
+    private static void convertOverchargedTarget(LivingEntity target, int threshold) {
+        Level level = target.level();
+        if (level.isClientSide() || target instanceof Player) return;
+
+        List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class,
+                target.getBoundingBox().inflate(10),
+                candidate -> candidate != target && target.canAttack(candidate)
+                        && !(candidate instanceof Player)
+                        && target.getHealth() * 1.4 > candidate.getHealth()
+                        && !candidate.isPassenger() && !candidate.isVehicle());
+        candidates.sort(Comparator.comparingDouble(LivingEntity::getHealth).reversed());
+        List<LivingEntity> selected = new ArrayList<>(
+                candidates.subList(0, Math.min(5, candidates.size())));
+        if (!selected.contains(target)) selected.add(target);
+
+        int lockDuration = (int) Math.floor(Math.sqrt(threshold - 200) * 4) + 120;
+        for (LivingEntity candidate : selected) {
+            if (!candidate.isAlive() || candidate.isPassenger() || candidate.isVehicle()) continue;
+            PermanentItemEntity lock = createLock(candidate, lockDuration);
+            if (lock == null) continue;
+            if (!level.addFreshEntity(lock)) {
+                lock.discard();
+                continue;
+            }
+            candidate.discard();
+        }
+    }
+
+    private static PermanentItemEntity createLock(LivingEntity target, int lockDuration) {
+        CompoundTag entityData = new CompoundTag();
+        try {
+            target.saveWithoutId(entityData);
+        } catch (RuntimeException invalidEntityData) {
+            return null;
+        }
+        if (entityData.isEmpty()) return null;
+        entityData.remove("UUID");
+        removeCounterTags(entityData);
+
+        LivingEntity lastAttacker = target.getLastHurtByMob();
+        float damage = lastAttacker != null
+                && lastAttacker.getMainHandItem().is(EnigmaticAddons.EXTRADIMENSIONAL_SCEPTER)
+                ? (float) (lastAttacker.getAttributeValue(Attributes.ATTACK_DAMAGE) / 2.0)
+                : 0.0F;
+        float newHealth = Math.min(target.getHealth() * 0.9F, target.getHealth() - damage);
+        entityData.putFloat("Health", Math.max(newHealth, 0.5F));
+
+        ResourceLocation typeId = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
+        if (typeId == null) return null;
+        ItemStack eye = new ItemStack(EnigmaticItems.EXTRADIMENSIONAL_EYE);
+        CompoundTag eyeData = eye.getOrCreateTag();
+        eyeData.put(ENTITY_TAG, entityData);
+        eyeData.putString(TYPE_TAG, typeId.toString());
+        eyeData.putBoolean(VALID_TAG, true);
+
+        PermanentItemEntity lock = new PermanentItemEntity(target.level(),
+                target.getX(), target.getY(0.5), target.getZ());
+        lock.setItem(eye);
+        lock.setCustomName(Component.literal(LOCK_NAME));
+        lock.setCustomNameVisible(false);
+        lock.setInfinitePickupDelay();
+        lock.setInvulnerable(true);
+        IEntityPersistentData persistent = (IEntityPersistentData) lock;
+        persistent.enigmaticlegacy$getPersistentData().putInt(LOCK_TIMER, lockDuration);
+        persistent.enigmaticlegacy$getPersistentData().putInt(LOCK_AGE, 0);
+        return lock;
+    }
+
+    private static void removeCounterTags(CompoundTag entityData) {
+        if (!entityData.contains("Tags", Tag.TAG_LIST)) return;
+        ListTag existing = entityData.getList("Tags", Tag.TAG_STRING);
+        ListTag filtered = new ListTag();
+        String prefix = COMBAT_COUNTER + ":";
+        for (int index = 0; index < existing.size(); index++) {
+            String tag = existing.getString(index);
+            if (!tag.startsWith(prefix)) filtered.add(StringTag.valueOf(tag));
+        }
+        entityData.put("Tags", filtered);
+    }
+
+    /**
+     * Tick hook for PermanentItemEntity. The timer is stored in the dependency's
+     * entity component so saving/reloading cannot reset the lock indefinitely.
+     */
+    public static void tickLock(PermanentItemEntity lock) {
+        if (!isLock(lock)) return;
+        if (lock.level().isClientSide()) {
+            for (int index = 0; index < 8; index++) {
+                float angle = lock.level().random.nextFloat() * (float) Math.PI;
+                float y = (lock.level().random.nextFloat() - 0.8F) * 0.1F;
+                lock.level().addParticle(ParticleTypes.WITCH, lock.getX(),
+                        lock.getY() + 0.4 + y * 4, lock.getZ(),
+                        Math.sin(angle) * 0.6, y, Math.cos(angle) * 0.6);
+            }
+            return;
+        }
+        IEntityPersistentData persistent = (IEntityPersistentData) lock;
+        CompoundTag state = persistent.enigmaticlegacy$getPersistentData();
+        int age = state.getInt(LOCK_AGE) + 1;
+        state.putInt(LOCK_AGE, age);
+        if (age > state.getInt(LOCK_TIMER)) releaseExpiredLock(lock);
+    }
+
+    public static boolean isLock(PermanentItemEntity lock) {
+        Component name = lock.getCustomName();
+        return lock.getItem().is(EnigmaticItems.EXTRADIMENSIONAL_EYE)
+                && name != null && name.equals(Component.literal(LOCK_NAME));
+    }
+
+    private static void releaseExpiredLock(PermanentItemEntity lock) {
+        Level level = lock.level();
+        ItemStack eye = lock.getItem();
+        EntityType<?> type = storedEntityType(eye);
+        if (type == null || !isStoredEntityValid(eye)) return;
+        Entity restored = null;
+        try {
+            restored = type.create(level);
+            if (restored == null) return;
+            restored.load(eye.getTag().getCompound(ENTITY_TAG));
+        } catch (RuntimeException malformedEntityData) {
+            if (restored != null) restored.discard();
+            return;
+        }
+        if (restored == null) return;
+        if (!level.addFreshEntity(restored)) {
+            restored.discard();
+            return;
+        }
+
+        restored.hurt(restored.damageSources().fellOutOfWorld(), 0.5F);
+        if (restored instanceof LivingEntity living) {
+            living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 600, 4));
+        }
+        level.playSound(null, lock.blockPosition(), SoundEvents.CHORUS_FRUIT_TELEPORT,
+                SoundSource.PLAYERS, 0.5F, 0.8F + 0.4F * level.random.nextFloat());
+        lock.discard();
     }
 
     private static void removeCombatCounter(LivingEntity target) {

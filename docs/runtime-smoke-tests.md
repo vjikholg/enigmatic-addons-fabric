@@ -100,13 +100,18 @@ existing Cosmic Potion cooldown after its test.
     of the counter tag at zero. The port runs this decay from the existing
     `LivingEntity.tick` HEAD mixin injection; malformed or conflicting counter
     tags fail closed and are not rewritten.
-    The upstream overcharge branch (counter above the threshold) converts the
-    target into a temporary captured `PermanentItemEntity` and calls
-    `discard()` on the target; that conversion remains intentionally
-    unimplemented because this port must not delete or duplicate a live entity
-    or serialized capture. An overcharged target is left unchanged rather than
-    converted, and a live server run is still required to verify per-tick decay
-    timing.
+    When the counter rises above the threshold, the server converts up to five
+    nearby eligible non-player targets (highest health first) and the charged
+    non-player target into temporary `PermanentItemEntity` locks. Player targets
+    fail closed and are left intact. Candidates must be
+    attackable and below 1.4 times the charged target's health; passengers and
+    vehicles are skipped because their full riding state is not serialized.
+    Each lock stores the entity payload in an Extradimensional Eye and expires
+    after `floor(sqrt(threshold - 200) * 4) + 120` ticks. At expiry, the entity
+    is restored with severe weakness and a small out-of-world hit. Verify that a
+    failed lock insertion leaves the source entity intact, and that a failed
+    restore leaves the lock and payload intact. A live server run is still
+    required to verify entity-specific NBT restoration and insertion rejection.
 12. Equip the Illusion Lantern as a non-creative, non-spectator player in a
     disposable world. Its soul flame balls should continue spawning every 60
     ticks (up to five), and its brightness curse should still deal damage every

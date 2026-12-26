@@ -12,6 +12,13 @@ MIXIN = (
     ROOT
     / "src/main/java/dev/prominence/enigmaticaddons/mixin/LivingEntityMixin.java"
 ).read_text(encoding="utf-8")
+LOCK_MIXIN = (
+    ROOT
+    / "src/main/java/dev/prominence/enigmaticaddons/mixin/PermanentItemEntityMixin.java"
+).read_text(encoding="utf-8")
+MIXIN_CONFIG = (
+    ROOT / "src/main/resources/enigmaticaddons.gameplay.mixins.json"
+).read_text(encoding="utf-8")
 
 
 def method_body(signature):
@@ -53,7 +60,9 @@ class ExtradimensionalScepterDecayTest(unittest.TestCase):
         self.assertIn("int next = Math.max(0, counter - decrement);", decay)
         self.assertIn("if (next == 0) removeCombatCounter(target);", decay)
         self.assertIn("else writeCombatCounter(target, next);", decay)
-        self.assertIn("if (counter > threshold) return;", decay)
+        self.assertIn("if (counter > threshold) {", decay)
+        self.assertIn("convertOverchargedTarget(target, threshold);", decay)
+        self.assertIn("return;", decay)
 
     def test_malformed_counter_fails_closed(self):
         reader = method_body("private static int readCombatCounter(")
@@ -63,14 +72,81 @@ class ExtradimensionalScepterDecayTest(unittest.TestCase):
         self.assertIn("if (before < 0) continue;", method_body("public void onUseTick("))
         self.assertIn("if (counter <= 0) return;", method_body("public static void tickCombatCounter("))
 
-    def test_tick_path_does_not_convert_delete_or_duplicate_entities(self):
-        self.assertNotIn("new PermanentItemEntity", SOURCE)
-        self.assertNotIn("EnigmaticItems.EXTRADIMENSIONAL_EYE", SOURCE)
-        decay = method_body("public static void tickCombatCounter(")
-        self.assertNotIn(".discard()", decay)
-        self.assertNotIn("addFreshEntity", decay)
+    def test_overcharge_candidates_match_upstream_filter_limit_order_and_include_charged_target(self):
+        conversion = method_body("private static void convertOverchargedTarget(")
+        for expected in (
+            "target instanceof Player",
+            "target.getBoundingBox().inflate(10)",
+            "target.canAttack(candidate)",
+            "!(candidate instanceof Player)",
+            "target.getHealth() * 1.4 > candidate.getHealth()",
+            "candidates.sort",
+            "Math.min(5, candidates.size())",
+            "if (!selected.contains(target)) selected.add(target);",
+        ):
+            self.assertIn(expected, conversion)
+
+        candidates = [("far", 30), ("near-low", 10), ("near-high", 20), ("self", 15)]
+        candidates.sort(key=lambda entry: -entry[1])
+        selected = candidates[:3]
+        charged = ("charged", 12)
+        if charged not in selected:
+            selected.append(charged)
+        self.assertEqual([name for name, _ in selected], ["far", "near-high", "self", "charged"])
+        self.assertLessEqual(len(selected), 6)
+
+    def test_overcharge_builds_expected_eye_payload_and_lock_duration(self):
+        conversion = method_body("private static void convertOverchargedTarget(")
+        lock = method_body("private static PermanentItemEntity createLock(")
+        for expected in (
+            "new PermanentItemEntity",
+            "EnigmaticItems.EXTRADIMENSIONAL_EYE",
+            "ExtradimensionalLockSpace",
+            "ExtradimensionalLockTimer",
+            "Math.floor(Math.sqrt(threshold - 200) * 4) + 120",
+        ):
+            self.assertIn(expected, conversion + lock + SOURCE)
+
+        def duration(threshold):
+            return math.floor(math.sqrt(threshold - 200) * 4) + 120
+
+        self.assertEqual(duration(200), 120)
+        self.assertEqual(duration(1000), 120 + math.floor(math.sqrt(800) * 4))
+
+    def test_failed_lock_insert_preserves_original_target_and_success_discards_after_insert(self):
+        conversion = method_body("private static void convertOverchargedTarget(")
+        insert = conversion.find("level.addFreshEntity(lock)")
+        discard = conversion.find("candidate.discard();", insert)
+        self.assertNotEqual(insert, -1)
+        self.assertNotEqual(discard, -1)
+        self.assertLess(insert, discard)
+        self.assertIn("if (!level.addFreshEntity(lock))", conversion)
+        failure = conversion[conversion.find("if (!level.addFreshEntity(lock))"):discard]
+        self.assertIn("continue;", failure)
+
+    def test_lock_expiry_keeps_lock_until_restored_entity_is_added(self):
+        self.assertIn("ExtradimensionalScepter.tickLock(", LOCK_MIXIN)
+        self.assertIn('"PermanentItemEntityMixin"', MIXIN_CONFIG)
+        expiry = method_body("private static void releaseExpiredLock(")
+        insert = expiry.find("level.addFreshEntity(restored)")
+        discard = expiry.find("lock.discard();", insert)
+        self.assertNotEqual(insert, -1)
+        self.assertNotEqual(discard, -1)
+        self.assertLess(insert, discard)
+        self.assertIn("if (!level.addFreshEntity(restored))", expiry)
+        self.assertIn("return;", expiry[expiry.find("if (!level.addFreshEntity(restored))"):discard])
+        self.assertIn("catch (RuntimeException", expiry)
+        self.assertIn("lock.getItem()", expiry)
+
+    def test_counter_state_is_removed_from_payload_without_mutating_original_before_insert(self):
+        conversion = method_body("private static void convertOverchargedTarget(")
+        create_lock = method_body("private static PermanentItemEntity createLock(")
+        self.assertIn("removeCounterTags(entityData);", create_lock)
+        self.assertIn("private static void removeCounterTags(CompoundTag entityData)", SOURCE)
+        insert = conversion.find("level.addFreshEntity(lock)")
+        discard = conversion.find("candidate.discard();", insert)
+        self.assertLess(insert, discard)
         self.assertNotIn("removeTag", MIXIN.split("addons$infectedTick", 1)[1].split("}", 1)[0])
-        self.assertNotIn("putInt", MIXIN)
 
     def test_combat_charge_and_damage_use_pre_increment_counter(self):
         body = method_body("public void onUseTick(")
@@ -162,7 +238,7 @@ class ExtradimensionalScepterDecayTest(unittest.TestCase):
         self.assertEqual(decay_steps(10.0, 200), (5, list(range(195, -1, -5))))
         # Health 50 -> threshold 1000 -> decrement ceil(1000^0.3)=8.
         self.assertEqual(decay_steps(50.0, 20), (8, [12, 4, 0]))
-        # Over threshold: conversion disabled, so no decay steps at all.
+        # Over threshold enters conversion instead of the decay path.
         self.assertEqual(decay_steps(10.0, 201), (5, []))
 
     def test_std_math_matches_expected_decay_examples(self):
@@ -181,7 +257,7 @@ class ExtradimensionalScepterDecayTest(unittest.TestCase):
         self.assertEqual(decay(10.0, 5, 1), 0)
         self.assertEqual(decay(10.0, 200, 1), 200 - math.ceil(200 ** 0.3))
         self.assertEqual(decay(50.0, 1000, 1), 1000 - math.ceil(1000 ** 0.3))
-        # Over threshold is never decayed because conversion is not ported.
+        # Over threshold remains overcharged until an entity lock is successfully inserted.
         self.assertEqual(decay(10.0, 201, 100), 201)
 
 
