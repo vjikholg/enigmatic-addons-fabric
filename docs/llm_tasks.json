@@ -1,0 +1,3169 @@
+{
+  "project": "enigmatic-addons-fabric",
+  "source_root": "G:/projects/atrophy-backport-1.20.1/enigmatic-ports/addons",
+  "upstream_root": "G:/projects/enigmatic-addons-upstream-reference",
+  "tasks": [
+    {
+      "id": "EL-001",
+      "title": "Port BlessStone item",
+      "priority": 1,
+      "status": "done",
+      "goal": "Port upstream BlessStone (Holy Stone, item id bless_stone) to Fabric. Create the class, register it in EnigmaticAddons and add the translation keys and item model.",
+      "reference": [
+        "src/main/java/auviotre/enigmatic/addon/contents/items/BlessStone.java"
+      ],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/BlessAmplifier.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/BlessStone.java",
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/bless_stone.json"
+      ],
+      "acceptance": [
+        "Item id enigmaticaddons:bless_stone is registered with registerItem",
+        "The class compiles with no Forge imports",
+        "Tooltip keys exist in en_us.json",
+        "Item model json exists"
+      ]
+    },
+    {
+      "id": "EL-002-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for EL-002",
+      "priority": 1,
+      "status": "done",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json"
+      ],
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/thunderscroll.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/enigmaticaddons.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/resources/data/trinkets/tags/items/chest/charm.json",
+        "src/main/resources/data/trinkets/tags/items/chest/back.json",
+        "src/main/resources/data/trinkets/tags/items/chest/spellstone.json",
+        "src/main/resources/data/trinkets/tags/items/chest/ring.json",
+        "src/main/resources/data/trinkets/tags/items/offhand/ring.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Each registered item has a model file",
+        "Trinkets are in the correct tag file (if trinket)"
+      ]
+    },
+    {
+      "id": "EL-003-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for EL-003",
+      "priority": 1,
+      "status": "done",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json"
+      ],
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/hellbladecharm.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/enigmaticaddons.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/resources/data/trinkets/tags/items/chest/charm.json",
+        "src/main/resources/data/trinkets/tags/items/chest/back.json",
+        "src/main/resources/data/trinkets/tags/items/chest/spellstone.json",
+        "src/main/resources/data/trinkets/tags/items/chest/ring.json",
+        "src/main/resources/data/trinkets/tags/items/offhand/ring.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Each registered item has a model file",
+        "Trinkets are in the correct tag file (if trinket)"
+      ]
+    },
+    {
+      "id": "EL-004-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for EL-004",
+      "priority": 1,
+      "status": "done",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json"
+      ],
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/earthpromise.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/enigmaticaddons.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Each registered item has a model file",
+        "Trinkets are in the correct tag file (if trinket)"
+      ]
+    },
+    {
+      "id": "EL-005-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for EL-005",
+      "priority": 1,
+      "status": "done",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json"
+      ],
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/lostengine.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/enigmaticaddons.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/resources/data/trinkets/tags/items/chest/charm.json",
+        "src/main/resources/data/trinkets/tags/items/chest/back.json",
+        "src/main/resources/data/trinkets/tags/items/chest/spellstone.json",
+        "src/main/resources/data/trinkets/tags/items/chest/ring.json",
+        "src/main/resources/data/trinkets/tags/items/offhand/ring.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Each registered item has a model file",
+        "Trinkets are in the correct tag file (if trinket)"
+      ]
+    },
+    {
+      "id": "EL-002-CLASS",
+      "title": "Class: write ThunderScroll Java class (no registration)",
+      "status": "done",
+      "goal": "Create ONLY the Java class file for ThunderScroll. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/ThunderScroll.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ]
+    },
+    {
+      "id": "EL-002-REGISTER",
+      "title": "Register: add ThunderScroll to EnigmaticAddons.java",
+      "status": "done",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerTrinket(\"thunder_scroll\", new ThunderScroll()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ]
+    },
+    {
+      "id": "EL-002-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for EL-002",
+      "priority": 1,
+      "status": "done",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json"
+      ],
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/thunderscroll.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/enigmaticaddons.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/resources/data/trinkets/tags/items/chest/charm.json",
+        "src/main/resources/data/trinkets/tags/items/chest/back.json",
+        "src/main/resources/data/trinkets/tags/items/chest/spellstone.json",
+        "src/main/resources/data/trinkets/tags/items/chest/ring.json",
+        "src/main/resources/data/trinkets/tags/items/offhand/ring.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Each registered item has a model file",
+        "Trinkets are in the correct tag file (if trinket)"
+      ]
+    },
+    {
+      "id": "EL-002-BEHAVIOR",
+      "title": "Behavior: gameplay logic for ThunderScroll",
+      "status": "failed",
+      "goal": "Add gameplay behavior for ThunderScroll using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/thunderscroll.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/enigmaticaddons.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/resources/data/trinkets/tags/items/chest/charm.json",
+        "src/main/resources/data/trinkets/tags/items/chest/back.json",
+        "src/main/resources/data/trinkets/tags/items/chest/spellstone.json",
+        "src/main/resources/data/trinkets/tags/items/chest/ring.json",
+        "src/main/resources/data/trinkets/tags/items/offhand/ring.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Each registered item has a model file",
+        "Trinkets are in the correct tag file (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); ThunderScroll.java:63: error: non-static variable this cannot be referenced from a static context | ThunderScroll.java:63: error: non-static variable this cannot be referenced from a static context. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-003-CLASS",
+      "title": "Class: write HellBladeCharm Java class (no registration)",
+      "status": "done",
+      "goal": "Create ONLY the Java class file for HellBladeCharm. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/HellBladeCharm.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ]
+    },
+    {
+      "id": "EL-003-REGISTER",
+      "title": "Register: add HellBladeCharm to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerTrinket(\"hell_blade_charm\", new HellBladeCharm()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "4 compiler error(s); AddonItemHooks.java:70: error: incompatible types: LivingEntity cannot be converted to Player | ThunderScroll.java:74: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-003-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for EL-003",
+      "priority": 1,
+      "status": "done",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json"
+      ],
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/hellbladecharm.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/enigmaticaddons.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/resources/data/trinkets/tags/items/chest/charm.json",
+        "src/main/resources/data/trinkets/tags/items/chest/back.json",
+        "src/main/resources/data/trinkets/tags/items/chest/spellstone.json",
+        "src/main/resources/data/trinkets/tags/items/chest/ring.json",
+        "src/main/resources/data/trinkets/tags/items/offhand/ring.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Each registered item has a model file",
+        "Trinkets are in the correct tag file (if trinket)"
+      ]
+    },
+    {
+      "id": "EL-003-BEHAVIOR",
+      "title": "Behavior: gameplay logic for HellBladeCharm",
+      "status": "failed",
+      "goal": "Add gameplay behavior for HellBladeCharm using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for HellBladeCharm.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for HellBladeCharm gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "8 compiler error(s); AddonGameplay.java:41: error: incompatible types: LivingEntity cannot be converted to Mob | AddonItemHooks.java:14: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-004-CLASS",
+      "title": "Class: write EarthPromise Java class (no registration)",
+      "status": "done",
+      "goal": "Create ONLY the Java class file for EarthPromise. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EarthPromise.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ]
+    },
+    {
+      "id": "EL-004-REGISTER",
+      "title": "Register: add EarthPromise to EnigmaticAddons.java",
+      "status": "done",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"earth_promise\", new EarthPromise()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ]
+    },
+    {
+      "id": "EL-004-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for EL-004",
+      "priority": 1,
+      "status": "done",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json"
+      ],
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/earthpromise.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/enigmaticaddons.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Each registered item has a model file",
+        "Trinkets are in the correct tag file (if trinket)"
+      ]
+    },
+    {
+      "id": "EL-004-BEHAVIOR",
+      "title": "Behavior: gameplay logic for EarthPromise",
+      "status": "failed",
+      "goal": "Add gameplay behavior for EarthPromise using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for EarthPromise.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for EarthPromise gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "44 compiler error(s); AddonItemHooks.java:14: error: cannot find symbol | AddonItemHooks.java:36: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-005-CLASS",
+      "title": "Class: write LostEngine Java class (no registration)",
+      "status": "done",
+      "goal": "Create ONLY the Java class file for LostEngine. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/LostEngine.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ]
+    },
+    {
+      "id": "EL-005-REGISTER",
+      "title": "Register: add LostEngine to EnigmaticAddons.java",
+      "status": "done",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerTrinket(\"lost_engine\", new LostEngine()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ]
+    },
+    {
+      "id": "EL-005-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for EL-005",
+      "priority": 1,
+      "status": "done",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json"
+      ],
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/lostengine.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/enigmaticaddons.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/resources/data/trinkets/tags/items/chest/charm.json",
+        "src/main/resources/data/trinkets/tags/items/chest/back.json",
+        "src/main/resources/data/trinkets/tags/items/chest/spellstone.json",
+        "src/main/resources/data/trinkets/tags/items/chest/ring.json",
+        "src/main/resources/data/trinkets/tags/items/offhand/ring.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Each registered item has a model file",
+        "Trinkets are in the correct tag file (if trinket)"
+      ]
+    },
+    {
+      "id": "EL-005-BEHAVIOR",
+      "title": "Behavior: gameplay logic for LostEngine",
+      "status": "failed",
+      "goal": "Add gameplay behavior for LostEngine using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for LostEngine.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for LostEngine gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "42 compiler error(s); AddonGameplay.java:12: error: cannot find symbol | AddonGameplay.java:53: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-006-CLASS",
+      "title": "Class: write OdeToLiving Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for OdeToLiving. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/OdeToLiving.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:39: error: incompatible types: ThunderScroll cannot be converted to ItemBaseCurio | EnigmaticAddons.java:39: error: incompatible types: ThunderScroll cannot be converted to ItemBaseCurio. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-006-REGISTER",
+      "title": "Register: add OdeToLiving to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerTrinket(\"ode_to_living\", new OdeToLiving()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); AddonItemHooks.java:70: error: incompatible types: LivingEntity cannot be converted to Player | EnigmaticAddons.java:35: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-006-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for OdeToLiving",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/ode_to_living.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Missing model payload",
+      "failure_detail": "Implementer returned no usable JSON file payload; no changes were applied."
+    },
+    {
+      "id": "EL-006-BEHAVIOR",
+      "title": "Behavior: gameplay logic for OdeToLiving",
+      "status": "failed",
+      "goal": "Add gameplay behavior for OdeToLiving using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for OdeToLiving.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for OdeToLiving gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "8 compiler error(s); ThunderScroll.java:7: error: package net.minecraft.world.entity.effect does not exist | EnigmaticAddons.java:33: error: incompatible types: ThunderScroll cannot be converted to ItemBaseCurio. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-007-CLASS",
+      "title": "Class: write QuartzScepter Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for QuartzScepter. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/QuartzScepter.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:39: error: incompatible types: ThunderScroll cannot be converted to ItemBaseCurio | EnigmaticAddons.java:39: error: incompatible types: ThunderScroll cannot be converted to ItemBaseCurio. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-007-REGISTER",
+      "title": "Register: add QuartzScepter to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"quartz_scepter\", new QuartzScepter()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); AddonItemHooks.java:70: error: incompatible types: LivingEntity cannot be converted to Player | EnigmaticAddons.java:35: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-007-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for QuartzScepter",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/quartz_scepter.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "4 compiler error(s); AddonItemHooks.java:70: error: incompatible types: LivingEntity cannot be converted to Player | ThunderScroll.java:74: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-007-BEHAVIOR",
+      "title": "Behavior: gameplay logic for QuartzScepter",
+      "status": "failed",
+      "goal": "Add gameplay behavior for QuartzScepter using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for QuartzScepter.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for QuartzScepter gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "46 compiler error(s); AddonGameplay.java:17: error: cannot find symbol | AddonGameplay.java:17: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-008-CLASS",
+      "title": "Class: write ForgottenIce Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for ForgottenIce. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/ForgottenIce.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Review-fix compile failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:39: error: incompatible types: ThunderScroll cannot be converted to ItemBaseCurio | EnigmaticAddons.java:39: error: incompatible types: ThunderScroll cannot be converted to ItemBaseCurio. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-008-REGISTER",
+      "title": "Register: add ForgottenIce to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"forgotten_ice\", new ForgottenIce()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); AddonItemHooks.java:70: error: incompatible types: LivingEntity cannot be converted to Player | EnigmaticAddons.java:35: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-008-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for ForgottenIce",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/forgotten_ice.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "18 compiler error(s); AddonItemHooks.java:3: error: cannot find symbol | AddonItemHooks.java:3: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-008-BEHAVIOR",
+      "title": "Behavior: gameplay logic for ForgottenIce",
+      "status": "failed",
+      "goal": "Add gameplay behavior for ForgottenIce using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for ForgottenIce.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for ForgottenIce gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "40 compiler error(s); AddonItemHooks.java:13: error: cannot find symbol | AddonItemHooks.java:35: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-009-CLASS",
+      "title": "Class: write AvariceRing Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for AvariceRing. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/AvariceRing.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:39: error: incompatible types: ThunderScroll cannot be converted to ItemBaseCurio | EnigmaticAddons.java:39: error: incompatible types: ThunderScroll cannot be converted to ItemBaseCurio. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-009-REGISTER",
+      "title": "Register: add AvariceRing to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerTrinket(\"avarice_ring\", new AvariceRing()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); AddonItemHooks.java:70: error: incompatible types: LivingEntity cannot be converted to Player | EnigmaticAddons.java:35: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-009-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for AvariceRing",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/avarice_ring.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "18 compiler error(s); AddonItemHooks.java:3: error: cannot find symbol | AddonItemHooks.java:3: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-009-BEHAVIOR",
+      "title": "Behavior: gameplay logic for AvariceRing",
+      "status": "failed",
+      "goal": "Add gameplay behavior for AvariceRing using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for AvariceRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for AvariceRing gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "52 compiler error(s); AddonGameplay.java:17: error: cannot find symbol | AvariceRing.java:18: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-010-CLASS",
+      "title": "Class: write DisasterSword Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for DisasterSword. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/DisasterSword.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:39: error: incompatible types: ThunderScroll cannot be converted to ItemBaseCurio | EnigmaticAddons.java:39: error: incompatible types: ThunderScroll cannot be converted to ItemBaseCurio. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-010-REGISTER",
+      "title": "Register: add DisasterSword to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"disaster_sword\", new DisasterSword()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); AddonItemHooks.java:70: error: incompatible types: LivingEntity cannot be converted to Player | EnigmaticAddons.java:35: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-010-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for DisasterSword",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/disaster_sword.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "14 compiler error(s); AddonItemHooks.java:5: error: cannot find symbol | AddonItemHooks.java:10: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-010-BEHAVIOR",
+      "title": "Behavior: gameplay logic for DisasterSword",
+      "status": "failed",
+      "goal": "Add gameplay behavior for DisasterSword using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for DisasterSword.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for DisasterSword gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Missing model payload",
+      "failure_detail": "Implementer returned no usable JSON file payload; no changes were applied."
+    },
+    {
+      "id": "EL-011-CLASS",
+      "title": "Class: write IllusionLantern Java class (no registration)",
+      "status": "done",
+      "goal": "Create ONLY the Java class file for IllusionLantern. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/IllusionLantern.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ]
+    },
+    {
+      "id": "EL-011-REGISTER",
+      "title": "Register: add IllusionLantern to EnigmaticAddons.java",
+      "status": "done",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerTrinket(\"illusion_lantern\", new IllusionLantern()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ]
+    },
+    {
+      "id": "EL-011-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for IllusionLantern",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/illusion_lantern.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "4 compiler error(s); AddonItemHooks.java:70: error: incompatible types: LivingEntity cannot be converted to Player | ThunderScroll.java:74: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-011-BEHAVIOR",
+      "title": "Behavior: gameplay logic for IllusionLantern",
+      "status": "failed",
+      "goal": "Add gameplay behavior for IllusionLantern using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for IllusionLantern.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for IllusionLantern gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Missing model payload",
+      "failure_detail": "Implementer returned no usable JSON file payload; no changes were applied."
+    },
+    {
+      "id": "EL-012-CLASS",
+      "title": "Class: write ChaosElytra Java class (no registration)",
+      "status": "done",
+      "goal": "Create ONLY the Java class file for ChaosElytra. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/ChaosElytra.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ]
+    },
+    {
+      "id": "EL-012-REGISTER",
+      "title": "Register: add ChaosElytra to EnigmaticAddons.java",
+      "status": "done",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"chaos_elytra\", new ChaosElytra()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ]
+    },
+    {
+      "id": "EL-012-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for ChaosElytra",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/chaos_elytra.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "14 compiler error(s); AddonItemHooks.java:10: error: cannot find symbol | ThunderScroll.java:4: error: package net.minecraft.item does not exist. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-012-BEHAVIOR",
+      "title": "Behavior: gameplay logic for ChaosElytra",
+      "status": "failed",
+      "goal": "Add gameplay behavior for ChaosElytra using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for ChaosElytra.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for ChaosElytra gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Missing model payload",
+      "failure_detail": "Implementer returned no usable JSON file payload; no changes were applied."
+    },
+    {
+      "id": "EL-013-CLASS",
+      "title": "Class: write CursedXPScroll Java class (no registration)",
+      "status": "done",
+      "goal": "Create ONLY the Java class file for CursedXPScroll. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/CursedXPScroll.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ]
+    },
+    {
+      "id": "EL-013-REGISTER",
+      "title": "Register: add CursedXPScroll to EnigmaticAddons.java",
+      "status": "done",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerTrinket(\"cursed_xp_scroll\", new CursedXPScroll()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ]
+    },
+    {
+      "id": "EL-013-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for CursedXPScroll",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/cursed_xp_scroll.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "40 compiler error(s); AddonDragonBow.java:51: error: cannot find symbol | AddonDragonBow.java:52: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-013-BEHAVIOR",
+      "title": "Behavior: gameplay logic for CursedXPScroll",
+      "status": "failed",
+      "goal": "Add gameplay behavior for CursedXPScroll using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for CursedXPScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for CursedXPScroll gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "16 compiler error(s); CursedXPScroll.java:9: error: cannot find symbol | CursedXPScroll.java:13: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-014-CLASS",
+      "title": "Class: write ExtradimensionalScepter Java class (no registration)",
+      "status": "done",
+      "goal": "Create ONLY the Java class file for ExtradimensionalScepter. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/ExtradimensionalScepter.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ]
+    },
+    {
+      "id": "EL-014-REGISTER",
+      "title": "Register: add ExtradimensionalScepter to EnigmaticAddons.java",
+      "status": "done",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"extradimensional_scepter\", new ExtradimensionalScepter()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ]
+    },
+    {
+      "id": "EL-014-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for ExtradimensionalScepter",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/extradimensional_scepter.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "4 compiler error(s); AddonItemHooks.java:70: error: incompatible types: LivingEntity cannot be converted to Player | ThunderScroll.java:74: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-014-BEHAVIOR",
+      "title": "Behavior: gameplay logic for ExtradimensionalScepter",
+      "status": "failed",
+      "goal": "Add gameplay behavior for ExtradimensionalScepter using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for ExtradimensionalScepter.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for ExtradimensionalScepter gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "46 compiler error(s); AddonItemHooks.java:14: error: cannot find symbol | AddonItemHooks.java:36: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-015-CLASS",
+      "title": "Class: write EvilDagger Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for EvilDagger. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EvilDagger.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Review-fix compile failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java | EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-015-REGISTER",
+      "title": "Register: add EvilDagger to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"evil_dagger\", new EvilDagger()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); AddonItemHooks.java:70: error: incompatible types: LivingEntity cannot be converted to Player | EnigmaticAddons.java:35: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-015-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for EvilDagger",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/evil_dagger.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Missing model payload",
+      "failure_detail": "Implementer returned no usable JSON file payload; no changes were applied."
+    },
+    {
+      "id": "EL-015-BEHAVIOR",
+      "title": "Behavior: gameplay logic for EvilDagger",
+      "status": "failed",
+      "goal": "Add gameplay behavior for EvilDagger using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for EvilDagger.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for EvilDagger gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "38 compiler error(s); EvilDagger.java:12: error: cannot find symbol | AddonItemHooks.java:34: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-016-CLASS",
+      "title": "Class: write IchorSpear Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for IchorSpear. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/IchorSpear.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java | EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-016-REGISTER",
+      "title": "Register: add IchorSpear to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"ichor_spear\", new IchorSpear()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); AddonItemHooks.java:70: error: incompatible types: LivingEntity cannot be converted to Player | EnigmaticAddons.java:35: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-016-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for IchorSpear",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/ichor_spear.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "4 compiler error(s); AddonItemHooks.java:70: error: incompatible types: LivingEntity cannot be converted to Player | ThunderScroll.java:74: error: cannot find symbol. Patch rolled back; artifact run-20261225-074004."
+    },
+    {
+      "id": "EL-016-BEHAVIOR",
+      "title": "Behavior: gameplay logic for IchorSpear",
+      "status": "failed",
+      "goal": "Add gameplay behavior for IchorSpear using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for IchorSpear.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for IchorSpear gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "10 compiler error(s); AddonGameplay.java:61: error: cannot find symbol | AddonGameplay.java:60: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-017-CLASS",
+      "title": "Class: write AstralSpear Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for AstralSpear. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/AstralSpear.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java | EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-017-REGISTER",
+      "title": "Register: add AstralSpear to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"astral_spear\", new AstralSpear()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "8 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-017-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for AstralSpear",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/astral_spear.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Missing model payload",
+      "failure_detail": "Implementer returned no usable JSON file payload; no changes were applied."
+    },
+    {
+      "id": "EL-017-BEHAVIOR",
+      "title": "Behavior: gameplay logic for AstralSpear",
+      "status": "failed",
+      "goal": "Add gameplay behavior for AstralSpear using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for AstralSpear.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for AstralSpear gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-018-CLASS",
+      "title": "Class: write QuartzDagger Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for QuartzDagger. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/QuartzDagger.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java | EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-018-REGISTER",
+      "title": "Register: add QuartzDagger to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"quartz_dagger\", new QuartzDagger()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "8 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-018-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for QuartzDagger",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/quartz_dagger.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-018-BEHAVIOR",
+      "title": "Behavior: gameplay logic for QuartzDagger",
+      "status": "failed",
+      "goal": "Add gameplay behavior for QuartzDagger using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for QuartzDagger.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for QuartzDagger gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Missing model payload",
+      "failure_detail": "Implementer returned no usable JSON file payload; no changes were applied."
+    },
+    {
+      "id": "EL-019-CLASS",
+      "title": "Class: write AnnihilatingSword Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for AnnihilatingSword. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/AnnihilatingSword.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java | EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-019-REGISTER",
+      "title": "Register: add AnnihilatingSword to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"annihilating_sword\", new AnnihilatingSword()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "8 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-019-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for AnnihilatingSword",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/annihilating_sword.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-019-BEHAVIOR",
+      "title": "Behavior: gameplay logic for AnnihilatingSword",
+      "status": "failed",
+      "goal": "Add gameplay behavior for AnnihilatingSword using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for AnnihilatingSword.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for AnnihilatingSword gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "14 compiler error(s); AddonGameplay.java:39: error: package ServerEntityEvents does not exist | AddonGameplay.java:40: error: incompatible types: LivingEntity cannot be converted to Mob. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-020-CLASS",
+      "title": "Class: write ViolenceScroll Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for ViolenceScroll. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/ViolenceScroll.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java | EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-020-REGISTER",
+      "title": "Register: add ViolenceScroll to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerTrinket(\"violence_scroll\", new ViolenceScroll()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "8 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-020-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for ViolenceScroll",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/violence_scroll.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-020-BEHAVIOR",
+      "title": "Behavior: gameplay logic for ViolenceScroll",
+      "status": "failed",
+      "goal": "Add gameplay behavior for ViolenceScroll using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for ViolenceScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for ViolenceScroll gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "10 compiler error(s); AddonItemHooks.java:14: error: cannot find symbol | ChaosElytra.java:17: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-021-CLASS",
+      "title": "Class: write AntiqueBag Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for AntiqueBag. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/AntiqueBag.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java | EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-021-REGISTER",
+      "title": "Register: add AntiqueBag to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"antique_bag\", new AntiqueBag()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "8 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-021-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for AntiqueBag",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/antique_bag.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-021-BEHAVIOR",
+      "title": "Behavior: gameplay logic for AntiqueBag",
+      "status": "failed",
+      "goal": "Add gameplay behavior for AntiqueBag using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for AntiqueBag.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for AntiqueBag gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "12 compiler error(s); AddonGameplay.java:39: error: package ServerEntityEvents does not exist | AddonItemHooks.java:14: error: cannot find symbol. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-022-CLASS",
+      "title": "Class: write ArtificialFlower Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for ArtificialFlower. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/ArtificialFlower.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java | EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-022-REGISTER",
+      "title": "Register: add ArtificialFlower to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"artificial_flower\", new ArtificialFlower()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "8 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-022-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for ArtificialFlower",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/artificial_flower.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-022-BEHAVIOR",
+      "title": "Behavior: gameplay logic for ArtificialFlower",
+      "status": "failed",
+      "goal": "Add gameplay behavior for ArtificialFlower using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for ArtificialFlower.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for ArtificialFlower gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "48 compiler error(s); AddonGameplay.java:18: error: cannot find symbol | AddonGameplay.java:18: error: cannot find symbol. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-023-CLASS",
+      "title": "Class: write UltimatePotionAddon Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for UltimatePotionAddon. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/UltimatePotionAddon.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java | EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-023-REGISTER",
+      "title": "Register: add UltimatePotionAddon to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"common_potion\", new UltimatePotionAddon()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "8 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-023-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for UltimatePotionAddon",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/common_potion.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-023-BEHAVIOR",
+      "title": "Behavior: gameplay logic for UltimatePotionAddon",
+      "status": "failed",
+      "goal": "Add gameplay behavior for UltimatePotionAddon using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for UltimatePotionAddon.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for UltimatePotionAddon gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "52 compiler error(s); AddonGameplay.java:19: error: cannot find symbol | UltimatePotionAddon.java:16: error: cannot find symbol. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-024-CLASS",
+      "title": "Class: write EtheriumCore Java class (no registration)",
+      "status": "failed",
+      "goal": "Create ONLY the Java class file for EtheriumCore. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EtheriumCore.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "2 compiler error(s); EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java | EnigmaticAddons.java:116: error: class EarthPromise is public, should be declared in a file named EarthPromise.java. Patch rolled back; artifact run-20261224-221344."
+    },
+    {
+      "id": "EL-024-REGISTER",
+      "title": "Register: add EtheriumCore to EnigmaticAddons.java",
+      "status": "failed",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerTrinket(\"etherium_core\", new EtheriumCore()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "8 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-024-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for EtheriumCore",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/etherium_core.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Missing model payload",
+      "failure_detail": "Implementer returned no usable JSON file payload; no changes were applied."
+    },
+    {
+      "id": "EL-024-BEHAVIOR",
+      "title": "Behavior: gameplay logic for EtheriumCore",
+      "status": "failed",
+      "goal": "Add gameplay behavior for EtheriumCore using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for EtheriumCore.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for EtheriumCore gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "52 compiler error(s); AddonGameplay.java:19: error: cannot find symbol | AddonGameplay.java:19: error: cannot find symbol. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-025-CLASS",
+      "title": "Class: write SoulFlameBall Java class (no registration)",
+      "status": "done",
+      "goal": "Create ONLY the Java class file for SoulFlameBall. Extend ItemBase (plain item) or ItemBaseCurio (trinket) with correct imports. Constructor: super(getDefaultProperties()....). DO NOT register it, DO NOT add behavior hooks, DO NOT add events, NO Forge imports. Just the class definition with a working constructor.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/SoulFlameBall.java"
+      ],
+      "acceptance": [
+        "Class compiles with no Forge imports",
+        "Extends ItemBase or ItemBaseCurio correctly",
+        "No registration, no behavior, no events"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java"
+      ]
+    },
+    {
+      "id": "EL-025-REGISTER",
+      "title": "Register: add SoulFlameBall to EnigmaticAddons.java",
+      "status": "done",
+      "goal": "Add ONE registration line to EnigmaticAddons.onInitialize(): registerItem(\"soul_flame_ball\", new SoulFlameBall()). Also add the static field declaration if missing. No other changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "acceptance": [
+        "Item is registered with registerItem or registerTrinket",
+        "Compile succeeds",
+        "No other files changed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessRing.java"
+      ]
+    },
+    {
+      "id": "EL-025-ASSETS",
+      "title": "Assets: lang keys + model + trinket tag for SoulFlameBall",
+      "status": "failed",
+      "goal": "Add translation keys (item name + tooltips) to en_us.json, add models/item/<id>.json, and if this is a trinket add the item to data/trinkets/tags/items/chest/<slot>.json. No Java changes.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/soul_flame_ball.json"
+      ],
+      "acceptance": [
+        "en_us.json is valid JSON",
+        "Item has a model file",
+        "Trinket tag entry added (if trinket)"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "EL-025-BEHAVIOR",
+      "title": "Behavior: gameplay logic for SoulFlameBall",
+      "status": "failed",
+      "goal": "Add gameplay behavior for SoulFlameBall using ONLY Fabric API events and existing hooks in this project (AddonItemHooks, AddonGameplay, SuperpositionHandler, TrinketsApi). No Forge imports, no Curios imports, no @OnlyIn. If upstream uses Forge event bus, implement the closest Fabric equivalent using ServerLivingEntityEvents, ServerTickEvents, or PlayerEvents.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/gameplay logic for SoulFlameBall.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "gameplay logic for SoulFlameBall gameplay behavior is implemented rather than asset-only changes",
+        "Relevant Fabric event or item hooks are registered and server/client sides are handled safely",
+        "compileJava succeeds",
+        "No Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/java/dev/prominence/enigmaticaddons/ForgerGem.java",
+        "src/main/java/dev/prominence/enigmaticaddons/NightScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "REV-001",
+      "title": "Review: audit generated stubs and unfinished port behavior",
+      "priority": 1,
+      "status": "failed",
+      "goal": "Audit the current Fabric port for placeholder implementations, no-op methods, TODO behavior, and incorrect cross-mod adapters. Fix only confirmed runtime/functional defects using Fabric API 1.20.1 and existing project conventions. Do not duplicate behavior work already covered by pending EL-* tasks.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/SuperpositionHandler.java",
+        "src/main/java/dev/prominence/enigmaticaddons/EarthPromise.java",
+        "src/main/java/dev/prominence/enigmaticaddons/IchorSprite.java"
+      ],
+      "acceptance": [
+        "Each examined placeholder is either replaced with a working Fabric-compatible implementation or documented as intentionally unused with rationale",
+        "No behavior already covered by pending item behavior tasks is duplicated",
+        "compileJava succeeds",
+        "No Forge imports, Curios imports, or @OnlyIn annotations are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/SuperpositionHandler.java",
+        "src/main/java/dev/prominence/enigmaticaddons/EarthPromise.java",
+        "src/main/java/dev/prominence/enigmaticaddons/IchorSprite.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "10 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "REV-002",
+      "title": "Review: fix current Java compile blockers",
+      "priority": 1,
+      "status": "failed",
+      "goal": "Fix the confirmed compileJava errors currently in ChaosElytra.java (unsupported canElytraFly and elytraFlightTick overrides on ItemBaseCurio) and entities/SoulFlameBall.java (calling abstract Entity.defineSynchedData via super). Use only APIs available in this Fabric 1.20.1 project; retain the intended functionality with supported hooks where possible. Avoid modifying unrelated user changes.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/ChaosElytra.java",
+        "src/main/java/dev/prominence/enigmaticaddons/entities/SoulFlameBall.java"
+      ],
+      "acceptance": [
+        "compileJava succeeds",
+        "ChaosElytra no longer declares unsupported overrides",
+        "SoulFlameBall implements required entity data initialization without invoking an abstract superclass method",
+        "No Forge imports, Curios imports, or @OnlyIn annotations are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/ChaosElytra.java",
+        "src/main/java/dev/prominence/enigmaticaddons/entities/SoulFlameBall.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonClient.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "6 compiler error(s); ChaosElytra.java:16: error: method does not override or implement a method from a supertype | SoulFlameBall.java:22: error: SoulFlameBall is not abstract and does not override abstract method defineSynchedData() in Entity. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "REV-003",
+      "title": "Review: repair trinket-tag and localization regressions",
+      "priority": 1,
+      "status": "failed",
+      "goal": "Audit the current registered item ids against the trinket slot tags and en_us.json, then restore only confirmed regressions: registered trinkets missing from their correct slot tags and existing translation keys removed by recent edits. Preserve unrelated resource content and do not duplicate already-correct entries.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/back.json",
+        "src/main/resources/data/trinkets/tags/items/chest/charm.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/resources/data/trinkets/tags/items/chest/spellstone.json",
+        "src/main/resources/data/trinkets/tags/items/offhand/ring.json"
+      ],
+      "acceptance": [
+        "Existing en_us translation keys are retained and keys exist for registered items",
+        "Each registered trinket appears in the correct tag for its declared slot",
+        "No unrelated tag entries are removed",
+        "All touched JSON files parse successfully"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/back.json",
+        "src/main/resources/data/trinkets/tags/items/chest/charm.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/resources/data/trinkets/tags/items/chest/spellstone.json",
+        "src/main/resources/data/trinkets/tags/items/offhand/ring.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "74 compiler error(s); ChaosElytra.java:4: error: package net.minecraft.entity does not exist | ChaosElytra.java:5: error: package net.minecraft.item does not exist. Patch rolled back; artifact run-20261225-102355."
+    },
+    {
+      "id": "REV-004",
+      "title": "Review: resolve remaining Java compile blockers",
+      "priority": 1,
+      "status": "failed",
+      "goal": "Fix the current compileJava failures confirmed after REV-002 failed: ChaosElytra overrides canElytraFly and elytraFlightTick methods that ItemBaseCurio does not define, and entities/SoulFlameBall calls abstract Entity.defineSynchedData through super. Use APIs available in this Fabric 1.20.1 project and preserve intended behavior through supported hooks or mixins where feasible.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/ChaosElytra.java",
+        "src/main/java/dev/prominence/enigmaticaddons/entities/SoulFlameBall.java"
+      ],
+      "acceptance": [
+        "compileJava succeeds",
+        "No unsupported Elytra overrides remain",
+        "SoulFlameBall initializes entity data without calling an abstract superclass method",
+        "No Forge imports, Curios imports, or @OnlyIn annotations are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/ChaosElytra.java",
+        "src/main/java/dev/prominence/enigmaticaddons/entities/SoulFlameBall.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonClient.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "4 compiler error(s); ChaosElytra.java:16: error: method does not override or implement a method from a supertype | ChaosElytra.java:21: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-123544."
+    },
+    {
+      "id": "REV-005",
+      "title": "Review: implement Trinkets-backed player lookup adapter",
+      "priority": 1,
+      "status": "failed",
+      "goal": "Replace the no-op SuperpositionHandler methods with correct Fabric 1.20.1 Trinkets-backed behavior. Current hasCurio always returns false, getCurioStack returns null, persistent integer methods do nothing/return zero; the attempted adapter failed compilation by relying on an unavailable ComponentV3 type and nonexistent getStack(EquipmentSlot). Use the actual Trinkets API present in the project, handle absent components and empty stacks safely, and use persistent player data supported by this dependency set.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/SuperpositionHandler.java"
+      ],
+      "acceptance": [
+        "Curio/trinket presence and stack lookup correctly inspect equipped Trinkets without unsupported API calls",
+        "Persistent integer get/set round-trip and use the supplied default when absent",
+        "Methods safely handle players with no Trinket component",
+        "compileJava succeeds",
+        "No Forge imports, Curios imports, or @OnlyIn annotations are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/SuperpositionHandler.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java",
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "16 compiler error(s); ChaosElytra.java:17: error: method does not override or implement a method from a supertype | ChaosElytra.java:22: error: method does not override or implement a method from a supertype. Patch rolled back; artifact run-20261225-123544."
+    },
+    {
+      "id": "REV-006",
+      "title": "Review: restore item registration and translations",
+      "priority": 1,
+      "status": "failed",
+      "goal": "Reconcile EnigmaticAddons registrations, Java item types, Trinkets slot tags, and en_us translations. Current AdventureCharm, ExplorerScroll, DespairInsignia, and QuartzRing classes extend plain ItemBase and are registered as ordinary items despite being equippable trinkets; several prior registrations (including bless_potion, astral_potion, ichoroot, ichor_droplet, pure_heart, earth_heart_fragment) were removed, and existing language keys were dropped. Confirm intended upstream ids/slots, restore valid registrations and translations, and preserve unrelated resources.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AdventureCharm.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ExplorerScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/DespairInsignia.java",
+        "src/main/java/dev/prominence/enigmaticaddons/QuartzRing.java",
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/charm.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/resources/data/trinkets/tags/items/offhand/ring.json"
+      ],
+      "acceptance": [
+        "Every intended trinket uses a Trinkets-compatible item class and is registered through registerTrinket",
+        "Every ordinary item remains registered once and removed legacy registrations are restored when their implementation exists",
+        "All registered items have correct item-name localization keys",
+        "Each trinket is in its correct slot tag and unrelated entries are preserved",
+        "compileJava and JSON parsing succeed"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AdventureCharm.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ExplorerScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/DespairInsignia.java",
+        "src/main/java/dev/prominence/enigmaticaddons/QuartzRing.java",
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/trinkets/tags/items/chest/charm.json",
+        "src/main/resources/data/trinkets/tags/items/chest/scroll.json",
+        "src/main/resources/data/trinkets/tags/items/offhand/ring.json"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "22 compiler error(s); SoulFlameBall.java:3: error: package net.minecraft.entity does not exist | SoulFlameBall.java:4: error: package net.minecraft.entity does not exist. Patch rolled back; artifact run-20261225-123544."
+    },
+    {
+      "id": "REV-007",
+      "title": "Review: provide referenced item model textures",
+      "priority": 2,
+      "status": "failed",
+      "goal": "Fix the 10 broken item-model texture references identified by the resource audit. Models earthpromise.json, earth_promise.json, enigmaticaddons.json, enigmatic_pearl.json, hellbladecharm.json, lostengine.json, lost_engine.json, the_repentance.json, thunderscroll.json, and thunder_scroll.json reference missing enigmaticaddons:item textures. Reuse an existing correct texture or add an appropriate project-owned texture, then normalize duplicate model ids where appropriate.",
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/models/item/earthpromise.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/earth_promise.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/enigmaticaddons.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/enigmatic_pearl.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/hellbladecharm.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/lostengine.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/lost_engine.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/the_repentance.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/thunderscroll.json",
+        "src/main/resources/assets/enigmaticaddons/models/item/thunder_scroll.json",
+        "src/main/resources/assets/enigmaticaddons/textures/item"
+      ],
+      "acceptance": [
+        "Every enigmaticaddons texture reference in item models resolves to an existing valid PNG",
+        "Model ids match registered item ids, with no accidental duplicate aliases",
+        "All touched JSON files parse successfully"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/resources/assets/enigmaticaddons/models/item",
+        "src/main/resources/assets/enigmaticaddons/textures/item"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "42 compiler error(s); ChaosElytra.java:4: error: package net.minecraft.entity does not exist | ChaosElytra.java:5: error: package net.minecraft.item does not exist. Patch rolled back; artifact run-20261225-123544."
+    },
+    {
+      "id": "REV-008",
+      "title": "Review: implement Extradimensional Scepter behavior",
+      "priority": 2,
+      "status": "failed",
+      "goal": "Port the missing ExtradimensionalScepter gameplay behavior. The current class is only a constructor and contains no use/attack interaction, capture/transport handling, combat mode, cooldown, or state persistence. Inspect the upstream reference and implement the closest safe Fabric 1.20.1 behavior using existing project conventions; avoid Forge event APIs.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/ExtradimensionalScepter.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "acceptance": [
+        "The scepter has functional server-authoritative interactions matching the upstream intent",
+        "Cooldown and captured/transported entity state cannot be duplicated or orphaned on logout/reload",
+        "Client and server behavior are separated safely",
+        "compileJava succeeds",
+        "No Forge imports, Curios imports, or @OnlyIn annotations are introduced"
+      ],
+      "reference": [
+        "src/main/java/auviotre/enigmatic/addon/contents/items/ExtradimensionalScepter.java"
+      ],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/ExtradimensionalScepter.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java",
+        "src/main/java/dev/prominence/enigmaticaddons/SuperpositionHandler.java"
+      ],
+      "failure_reason": "Compile gate failed",
+      "failure_detail": "70 compiler error(s); ExtradimensionalScepter.java:237: error: cannot find symbol | AddonDragonBow.java:152: error: cannot find symbol. Patch rolled back; artifact run-20261225-123544."
+    },
+    {
+      "id": "REV-009",
+      "title": "Audit and resolve the unused local player adapter",
+      "priority": 1,
+      "status": "failed",
+      "goal": "The local SuperpositionHandler.java contains no-op methods, but most addon callers explicitly import Enigmatic Legacy's handler and BlessStone's Trinkets ring-replacement path has already been ported. Audit every source reference to establish whether this local class is used. If no production callsite resolves to it, remove only the dead local class and document that callers use the supported Enigmatic Legacy adapter. If any callsite resolves to it, implement only those signatures using the project's TrinketsCompat and persistent-data APIs; do not add unused duplicate adapter behavior.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/SuperpositionHandler.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessStone.java"
+      ],
+      "acceptance": [
+        "Every reference to the local versus Enigmatic Legacy SuperpositionHandler is accounted for",
+        "No reachable production path returns a placeholder false/null/zero or silently ignores a persistent-data write",
+        "BlessStone continues to replace the equipped Desolation Ring through TrinketsCompat",
+        "compileJava succeeds",
+        "No Forge imports, Curios imports, or @OnlyIn annotations are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/SuperpositionHandler.java",
+        "src/main/java/dev/prominence/enigmaticaddons/BlessStone.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java"
+      ],
+      "failure_reason": "compile-gate",
+      "failure_detail": "Compiler errors: SuperpositionHandler.java:12: error: cannot find symbol | SuperpositionHandler.java:16: error: cannot find symbol | SuperpositionHandler.java:20: error: cannot find symbol"
+    },
+    {
+      "id": "REV-010",
+      "title": "Retry: reconcile trinket registrations and item models",
+      "priority": 1,
+      "status": "done",
+      "goal": "Audit registered item ids against their Java item classes, Trinkets slots, translations, and item model texture references. Current QuartzRing, AdventureCharm, ExplorerScroll, and DespairInsignia extend plain ItemBase and are registered with registerItem rather than Trinkets; confirm their intended equipment semantics and either convert/register them as Trinkets or document why not. The model audit still finds 10 missing texture targets for earthpromise, earth_promise, enigmaticaddons (thunder_scroll), enigmatic_pearl, hellbladecharm, lostengine, lost_engine, the_repentance, thunderscroll, and thunder_scroll. Restore only confirmed missing translations/registrations, preserve unrelated JSON, and resolve texture references with existing project-owned assets or appropriate new assets.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/QuartzRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AdventureCharm.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ExplorerScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/DespairInsignia.java",
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item",
+        "src/main/resources/assets/enigmaticaddons/textures/item",
+        "src/main/resources/data/trinkets/tags/items"
+      ],
+      "acceptance": [
+        "Every intended equippable item is registered through Trinkets and appears in its correct slot tag",
+        "Registered item ids have matching localization and model ids",
+        "Every item model texture reference in the enigmaticaddons namespace resolves to an existing valid PNG",
+        "All touched JSON files parse successfully",
+        "compileJava succeeds"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/QuartzRing.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AdventureCharm.java",
+        "src/main/java/dev/prominence/enigmaticaddons/ExplorerScroll.java",
+        "src/main/java/dev/prominence/enigmaticaddons/DespairInsignia.java",
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/assets/enigmaticaddons/models/item",
+        "src/main/resources/assets/enigmaticaddons/textures/item",
+        "src/main/resources/data/trinkets/tags/items"
+      ]
+    },
+    {
+      "id": "REV-011",
+      "title": "Investigate the missing Scepter reference and define a safe port",
+      "priority": 2,
+      "status": "failed",
+      "goal": "The current ExtradimensionalScepter is constructor-only, and the task's cited upstream Java path is absent from this checkout. Verify whether an equivalent local source or design description exists. Do not invent capture/transport semantics. Produce a concise port brief listing the evidence found, the missing source details, and the minimum questions or source files needed before implementation. Keep this task documentation-only so it is small and cannot introduce guessed gameplay.",
+      "deliverables": [
+        "docs/scepter-port-findings.md"
+      ],
+      "acceptance": [
+        "The cited path is confirmed present or absent using local repository evidence",
+        "The report does not assert undocumented upstream behavior",
+        "If source is absent, the report specifies the exact blocker and follow-up input required"
+      ],
+      "reference": [
+        "src/main/java/auviotre/enigmatic/addon/contents/items/ExtradimensionalScepter.java"
+      ],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/ExtradimensionalScepter.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonGameplay.java",
+        "src/main/java/dev/prominence/enigmaticaddons/SuperpositionHandler.java"
+      ],
+      "failure_reason": "compile-gate",
+      "failure_detail": "Compiler errors: ExtradimensionalScepter.java:39: error: cannot find symbol | ExtradimensionalScepter.java:47: error: package javax.annotation does not exist | ExtradimensionalScepter.java:65: error: cannot find symbol"
+    },
+    {
+      "id": "REV-012",
+      "title": "Retry: restore removed items and cosmic potion cooldown",
+      "priority": 1,
+      "status": "done",
+      "goal": "Restore the item registrations and behavior removed from EnigmaticAddons.onInitialize without overwriting unrelated work. The current initializer no longer registers bless_potion, astral_potion, ichoroot, ichor_droplet, pure_heart, or earth_heart_fragment even though corresponding item classes and recipes/localization references exist. It also removed the END_SERVER_TICK handler that decremented the CosmicPotion persistent integer, while AddonPotion still sets it to 2400 and branches on its value; as written, the cooldown never expires and subsequent uses take the penalty path indefinitely. Reintroduce the correct registrations, localization/recipe consistency, and a server-safe cooldown countdown or an equivalent time-based implementation.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonPotion.java",
+        "src/main/java/dev/prominence/enigmaticaddons/Ichoroot.java",
+        "src/main/java/dev/prominence/enigmaticaddons/PureHeart.java",
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/enigmaticaddons/recipes"
+      ],
+      "acceptance": [
+        "Every restored recipe ingredient/output id is registered exactly once and has a matching item translation",
+        "CosmicPotion cooldown decreases server-side and expires after the intended duration across normal play",
+        "No Forge or Curios API is introduced",
+        "compileJava succeeds and all resource JSON parses"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonPotion.java",
+        "src/main/java/dev/prominence/enigmaticaddons/Ichoroot.java",
+        "src/main/java/dev/prominence/enigmaticaddons/PureHeart.java",
+        "src/main/resources/assets/enigmaticaddons/lang/en_us.json",
+        "src/main/resources/data/enigmaticaddons/recipes"
+      ]
+    },
+    {
+      "id": "REV-013",
+      "title": "Review: initiate Chaos Elytra flight from its Trinkets slot",
+      "priority": 2,
+      "status": "failed",
+      "goal": "ChaosElytra currently only applies its boost and nearby damage after player.isFallFlying() is already true, so equipping the trinket does not itself provide the advertised flight initiation. Inspect the Fabric 1.20.1 mappings and Trinkets tick timing used by this project, then add a narrowly scoped server-authoritative initiation path for a wearer who is legitimately airborne and descending. Do not force flight while grounded, bypass vanilla flight safety checks, or alter the existing boost/damage behavior beyond what is required for correct initiation.",
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/ChaosElytra.java"
+      ],
+      "acceptance": [
+        "A wearer in the intended airborne/descent state can initiate fall-flying through supported 1.20.1 APIs",
+        "The trinket cannot initiate flight while grounded or when it is not equipped",
+        "Server/client behavior is safe and does not cause client desynchronization",
+        "Existing boost and durability behavior remains bounded and server-authoritative",
+        "compileJava succeeds and no Forge, Curios, or @OnlyIn references are introduced"
+      ],
+      "reference": [],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/ChaosElytra.java",
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java"
+      ],
+      "failure_reason": "Flight integration unresolved",
+      "failure_detail": "Qwen failed review; Luna could not verify safe vanilla-input and sustained-flight hooks without requiring a separate vanilla elytra. The incorrect initiation attempt was removed; runtime verification remains necessary."
+    },
+    {
+      "id": "REV-014",
+      "title": "Pipeline: fail closed at the review gate",
+      "priority": 1,
+      "status": "done",
+      "goal": "Inspect the pipeline review gate and prevent rejected, malformed, missing, or failed reviews from being treated as approval. Treat this as a safety finding; verify the exact failure paths before changing them.",
+      "context": [
+        "tools/llm_pipeline.py",
+        "tools/test_pipeline_handoff.py"
+      ],
+      "deliverables": [
+        "tools/llm_pipeline.py",
+        "tools/test_pipeline_handoff.py"
+      ],
+      "acceptance": [
+        "Only an explicit valid approval allows a task to advance",
+        "Rejection, errors, timeouts and malformed or absent responses fail closed with a diagnostic",
+        "Tests cover approval and each failure path"
+      ]
+    },
+    {
+      "id": "REV-015",
+      "title": "Pipeline: isolate rollback from user changes",
+      "priority": 1,
+      "status": "failed",
+      "goal": "Inspect rollback behavior and ensure a failed task cannot discard pre-existing or unrelated work; determine the actual risk before selecting an implementation.",
+      "context": [
+        "tools/llm_pipeline.py",
+        "tools/test_pipeline_handoff.py"
+      ],
+      "deliverables": [
+        "tools/llm_pipeline.py",
+        "tools/test_pipeline_handoff.py"
+      ],
+      "acceptance": [
+        "Failed tasks restore only their own changes, including newly created files",
+        "Pre-existing staged, unstaged and untracked work survives success, failure and interruption",
+        "Tests exercise overlapping and unrelated changes without destructive repository resets"
+      ],
+      "failure_reason": "Rollback safety incomplete",
+      "failure_detail": "Optimistic conflict checks and byte-exact rollback are implemented and tested, but check/write races and abrupt termination can still lose or strand changes."
+    },
+    {
+      "id": "REV-016",
+      "title": "Pipeline: enforce task change boundaries",
+      "priority": 1,
+      "status": "needs-testing",
+      "goal": "Inspect how task deliverables constrain generated patches and prevent out-of-scope writes or unsafe paths from being applied.",
+      "context": [
+        "tools/llm_pipeline.py",
+        "tools/test_pipeline_handoff.py",
+        "docs/llm_tasks.json"
+      ],
+      "deliverables": [
+        "tools/llm_pipeline.py",
+        "tools/test_pipeline_handoff.py"
+      ],
+      "acceptance": [
+        "Unauthorized paths, traversal and symlink escapes are rejected before writes",
+        "Allowed file and directory deliverables are interpreted consistently",
+        "Rejected patches leave existing work unchanged and explain the violation"
+      ],
+      "notes": "Boundary checks are implemented; two real symlink tests were skipped and Windows junction handling was tested only via a mock. A filesystem check/write race remains."
+    },
+    {
+      "id": "REV-017",
+      "title": "Pipeline: serialize queue claims and updates",
+      "priority": 1,
+      "status": "failed",
+      "goal": "Inspect queue concurrency and make task claiming and status updates safe against simultaneous workers and interrupted writes.",
+      "context": [
+        "tools/llm_pipeline.py",
+        "tools/test_pipeline_handoff.py",
+        "docs/llm_tasks.json"
+      ],
+      "deliverables": [
+        "tools/llm_pipeline.py",
+        "tools/test_pipeline_handoff.py"
+      ],
+      "acceptance": [
+        "Concurrent workers cannot claim the same task or lose unrelated updates",
+        "Queue writes are atomic and recoverable after interruption",
+        "Existing duplicate IDs are detected and handled safely without silently rewriting them"
+      ],
+      "failure_reason": "Crash recovery incomplete",
+      "failure_detail": "Locked atomic queue updates, unique-ID claims and explicit failed-task retries are implemented; an abrupt process death can leave its current task marked running with no automatic lease recovery."
+    },
+    {
+      "id": "REV-018",
+      "title": "Bless Stone: registration and failure path",
+      "priority": 2,
+      "status": "done",
+      "goal": "Verify Bless Stone registration and its unsuccessful-use path against the project and upstream reference; fix any mismatch without assuming upstream semantics.",
+      "reference": [
+        "src/main/java/auviotre/enigmatic/addon/contents/items/BlessStone.java"
+      ],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/BlessStone.java",
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "tools/test_port_resources.py"
+      ],
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/BlessStone.java",
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "tools/test_port_resources.py"
+      ],
+      "acceptance": [
+        "The intended item ID is registered once with the correct implementation",
+        "Success and failure effects and return values match verified upstream intent where applicable",
+        "Tests cover registration and unsuccessful use without unintended consumption"
+      ]
+    },
+    {
+      "id": "REV-019",
+      "title": "Restore six missing item models",
+      "priority": 2,
+      "status": "done",
+      "goal": "Identify the six missing models from registered item IDs and add matching assets, checking actual registry names and available textures rather than guessing.",
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/resources/assets/enigmaticaddons/models/item",
+        "src/main/resources/assets/enigmaticaddons/textures/item"
+      ],
+      "deliverables": [
+        "src/main/resources/assets/enigmaticaddons/models/item",
+        "tools/test_port_resources.py"
+      ],
+      "acceptance": [
+        "Each of the six identified registered IDs resolves to a valid model and existing texture",
+        "All added JSON parses",
+        "A registry-to-model check reports no missing models for those IDs"
+      ]
+    },
+    {
+      "id": "REV-020",
+      "title": "Diagnostics: use the correct resource manager",
+      "priority": 2,
+      "status": "done",
+      "goal": "Inspect diagnostics resource lookup and correct the resource manager or lifecycle used for the resources being checked; a runtime failure is a possible risk until reproduced.",
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/AddonDiagnostics.java",
+        "tools/test_port_resources.py"
+      ],
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/AddonDiagnostics.java",
+        "tools/test_port_resources.py"
+      ],
+      "acceptance": [
+        "Diagnostics query the appropriate active manager for each resource type",
+        "Missing resources are reported without crashing or false positives",
+        "Tests cover present and missing resources and lifecycle availability"
+      ]
+    },
+    {
+      "id": "REV-021",
+      "title": "Soul flame ball: client lifecycle",
+      "priority": 2,
+      "status": "done",
+      "goal": "Investigate soul flame ball client registration and rendering lifecycle; potential client runtime issues must be verified rather than assumed.",
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/entities/SoulFlameBall.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonClient.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/entities/SoulFlameBall.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "acceptance": [
+        "Client-only classes are initialized only on the client at the appropriate lifecycle stage",
+        "Entity spawn and rendering are covered by a client smoke test or reproducible manual procedure",
+        "Any unresolved runtime risk is documented"
+      ]
+    },
+    {
+      "id": "REV-022",
+      "title": "Dedicated-server startup smoke test",
+      "priority": 2,
+      "status": "needs-testing",
+      "goal": "Investigate possible client-only class loading and other startup risks on a dedicated server; compile success alone does not confirm runtime safety.",
+      "context": [
+        "src/main/resources/fabric.mod.json",
+        "src/main/resources/enigmaticaddons.gameplay.mixins.json",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "deliverables": [
+        "docs/runtime-smoke-tests.md"
+      ],
+      "acceptance": [
+        "A clean dedicated server reaches ready state with the mod and required dependencies",
+        "Common initialization does not load client-only classes",
+        "Test instructions record versions and any environmental blockers"
+      ],
+      "notes": "Current build reached dedicated-server ready state and shut down cleanly; startup logged addon data-fixer errors and dependency warnings. Client-only linkage outside startup and gameplay remain unverified."
+    },
+    {
+      "id": "REV-023",
+      "title": "Scepter: verify mode switching",
+      "priority": 2,
+      "status": "needs-testing",
+      "goal": "Compare Extradimensional Scepter mode selection and persistence with the implementation under upstream_root and correct verified divergences.",
+      "reference": [
+        "src/main/java/auviotre/enigmatic/addon/contents/items/ExtradimensionalScepter.java"
+      ],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/ExtradimensionalScepter.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/ExtradimensionalScepter.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "acceptance": [
+        "Switching, persistence and feedback follow verified upstream behavior or document Fabric-specific differences",
+        "Tests cover mode transitions and separate item stacks"
+      ]
+    },
+    {
+      "id": "REV-024",
+      "title": "Scepter: verify capture and release",
+      "priority": 2,
+      "status": "needs-testing",
+      "goal": "Compare Scepter entity capture, storage and release with upstream_root, then correct confirmed discrepancies without inventing behavior.",
+      "reference": [
+        "src/main/java/auviotre/enigmatic/addon/contents/items/ExtradimensionalScepter.java"
+      ],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/ExtradimensionalScepter.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/ExtradimensionalScepter.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "acceptance": [
+        "Allowed targets, stored data and release conditions are grounded in upstream evidence",
+        "Failed capture or release cannot silently lose or duplicate an entity",
+        "Tests exercise successful and unsuccessful paths"
+      ]
+    },
+    {
+      "id": "REV-025",
+      "title": "Scepter: verify combat behavior",
+      "priority": 2,
+      "status": "needs-testing",
+      "goal": "Compare Scepter combat behavior with upstream_root, independently of mode switching and capture work, and fix confirmed differences.",
+      "reference": [
+        "src/main/java/auviotre/enigmatic/addon/contents/items/ExtradimensionalScepter.java"
+      ],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/ExtradimensionalScepter.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/ExtradimensionalScepter.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "acceptance": [
+        "Effects, targeting and costs are supported by upstream evidence",
+        "Combat mutations are server-authoritative",
+        "Tests cover applicable and inapplicable combat cases"
+      ],
+      "notes": "Partial port: upstream charge decay and overcharge-to-captured-item behavior remain unimplemented; live combat verification is still required."
+    },
+    {
+      "id": "REV-026",
+      "title": "Illusion Lantern: verify light behavior",
+      "priority": 2,
+      "status": "needs-testing",
+      "goal": "Compare Illusion Lantern light behavior with upstream_root and investigate potential lifecycle or cleanup risks.",
+      "reference": [
+        "src/main/java/auviotre/enigmatic/addon/contents/items/IllusionLantern.java"
+      ],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/IllusionLantern.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/IllusionLantern.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "acceptance": [
+        "Exposure to bright light and nearby plant effects follow verified upstream behavior",
+        "World mutations are server-authoritative and respect protections where supported",
+        "Unverified runtime risks are identified separately"
+      ],
+      "notes": "Partial port: plant destruction is deliberately disabled because a reliable claim-protection integration is unverified; live brightness-damage testing remains outstanding."
+    },
+    {
+      "id": "REV-027",
+      "title": "Illusion Lantern: verify damage behavior",
+      "priority": 2,
+      "status": "failed",
+      "goal": "Compare Illusion Lantern damage and targeting with upstream_root and correct confirmed differences independently of its light and projectile paths.",
+      "reference": [
+        "src/main/java/auviotre/enigmatic/addon/contents/items/IllusionLantern.java"
+      ],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/IllusionLantern.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/IllusionLantern.java",
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "acceptance": [
+        "Damage amount, source and target conditions are supported by upstream evidence",
+        "Tests cover eligible and ineligible targets and avoid duplicate damage"
+      ],
+      "failure_reason": "Damage-stage hook unresolved",
+      "failure_detail": "Upstream-style mitigation and damage sharing are disabled until a verified hook can reduce the wearer's effective hit and distribute damage safely. Runtime verification remains outstanding."
+    },
+    {
+      "id": "REV-028",
+      "title": "Illusion Lantern: verify projectile behavior",
+      "priority": 2,
+      "status": "needs-testing",
+      "goal": "Compare Illusion Lantern projectile creation and impact handling with upstream_root and address verified differences.",
+      "reference": [
+        "src/main/java/auviotre/enigmatic/addon/contents/items/IllusionLantern.java"
+      ],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/IllusionLantern.java",
+        "src/main/java/dev/prominence/enigmaticaddons/entities/SoulFlameBall.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/IllusionLantern.java",
+        "src/main/java/dev/prominence/enigmaticaddons/entities/SoulFlameBall.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "acceptance": [
+        "Spawn, ownership and impact behavior follow verified upstream intent",
+        "Client and server do not produce duplicate authoritative projectiles",
+        "Tests cover spawn and impact"
+      ],
+      "notes": "Partial port: impacts use fixed damage rather than upstream escalating per-target damage; live spawn, impact, owner and reload verification remains outstanding."
+    },
+    {
+      "id": "REV-029",
+      "title": "Primeval Cube: verify upstream properties",
+      "priority": 2,
+      "status": "done",
+      "goal": "Compare Primeval Cube item properties against the actual implementation under upstream_root and correct verified mismatches.",
+      "reference": [
+        "src/main/java/auviotre/enigmatic/addon/contents/items/PrimevalCube.java"
+      ],
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/PrimevalCube.java",
+        "tools/test_port_resources.py"
+      ],
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/PrimevalCube.java",
+        "tools/test_port_resources.py"
+      ],
+      "acceptance": [
+        "Stack size, durability and other relevant properties are checked against cited upstream code",
+        "Any intentional Fabric-specific differences are documented",
+        "Tests assert the verified properties"
+      ]
+    },
+    {
+      "id": "REV-030",
+      "title": "Damage hooks: preserve actual amounts",
+      "priority": 2,
+      "status": "failed",
+      "goal": "Audit damage hooks for how incoming and applied damage amounts are obtained and propagated; determine whether any suspected mismatch is observable before fixing it.",
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/mixin/LivingEntityMixin.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "deliverables": [
+        "src/main/java/dev/prominence/enigmaticaddons/AddonItemHooks.java",
+        "src/main/java/dev/prominence/enigmaticaddons/mixin/LivingEntityMixin.java",
+        "docs/runtime-smoke-tests.md"
+      ],
+      "acceptance": [
+        "Hooks receive the appropriate amount for their event stage rather than an invented constant",
+        "Cancellation and modified damage are handled consistently",
+        "Tests cover differing incoming and applied amounts"
+      ],
+      "failure_reason": "Damage accounting unresolved",
+      "failure_detail": "Nested damage and exception-safe cleanup could not be verified with the attempted health-delta tracking. The prior hurt-return amount behavior was restored; applied-damage parity and runtime verification remain outstanding."
+    },
+    {
+      "id": "REV-031",
+      "title": "Audit duplicate and dead implementations",
+      "priority": 2,
+      "status": "done",
+      "goal": "Inventory duplicate or unreachable item and hook implementations, trace registrations and call sites, and resolve only confirmed conflicts without removing potentially intentional code.",
+      "context": [
+        "src/main/java/dev/prominence/enigmaticaddons/EnigmaticAddons.java",
+        "src/main/java/dev/prominence/enigmaticaddons/SuperpositionHandler.java",
+        "src/main/java/dev/prominence/enigmaticaddons/TheBless.java"
+      ],
+      "deliverables": [
+        "docs/implementation-inventory.md"
+      ],
+      "acceptance": [
+        "Each candidate is classified with evidence of reachability and ownership",
+        "Active behavior is not registered twice",
+        "Removal or consolidation preserves verified behavior and existing user work"
+      ]
+    },
+    {
+      "id": "REV-032",
+      "title": "Tests and dependency reproducibility",
+      "priority": 2,
+      "status": "done",
+      "goal": "Assess test coverage and dependency reproducibility in a clean environment; record actual blockers instead of treating a local build as proof of reproducibility.",
+      "context": [
+        "build.gradle",
+        "docs/runtime-smoke-tests.md",
+        "tools/test_port_resources.py"
+      ],
+      "deliverables": [
+        "docs/dependency-reproducibility.md",
+        "tools/test_port_resources.py"
+      ],
+      "acceptance": [
+        "A clean checkout can resolve documented dependencies and run the available tests, or external blockers are explicitly recorded",
+        "Dependency versions and required local artifacts are documented",
+        "Tests distinguish compile checks from client and dedicated-server runtime checks"
+      ]
+    }
+  ]
+}
