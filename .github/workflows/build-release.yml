@@ -14,19 +14,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out add-on
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Check out pinned Enigmatic Legacy dependency source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: hp3081925122/Enigmatic-Legacy-Refabricated
           ref: 8098228706637c6923ec333609faddd73951bb2a
@@ -37,7 +37,7 @@ jobs:
         run: |
           # The upstream checkout has a local proxy configured for its developer machine.
           sed -i -E '/^systemProp\.(http|https)\.proxy/d' gradle.properties
-          ./gradlew --no-daemon build
+          bash ./gradlew --no-daemon build
 
       - name: Download compile and runtime mod dependencies
         run: |
@@ -55,7 +55,7 @@ jobs:
             --output local-mods/Patchouli-1.20.1-85-FABRIC.jar
 
       - name: Build add-on
-        run: ./gradlew --no-daemon -PprominenceModsDir=local-mods build
+        run: bash ./gradlew --no-daemon -PprominenceModsDir=local-mods build
 
       - name: Create release artifact
         env:
