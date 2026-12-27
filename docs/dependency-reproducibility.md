@@ -35,6 +35,17 @@ in `build.gradle`; the missing artifacts and their filenames are the current
 external reproducibility blocker. No dependency download or installation is
 performed by the tests documented here.
 
+## GitHub Actions release builds
+
+The `Build and release` workflow runs on each push to `main` (once per push,
+including a push containing multiple commits) and can also be started manually.
+It builds Enigmatic Legacy from pinned source commit
+`8098228706637c6923ec333609faddd73951bb2a`, downloads the pinned Trinkets,
+Cardinal Components, and Patchouli releases listed above, then builds this
+add-on. On success, it creates a GitHub Release tagged
+`build-<run number>-<attempt>` with the add-on JAR and its SHA-256 checksum.
+Dependency JARs are used during CI but are not attached to the release.
+
 ## Tests and what they establish
 
 Run the dependency-independent static/resource checks from the repository root:
